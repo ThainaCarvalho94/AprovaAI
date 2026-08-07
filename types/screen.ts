@@ -1,0 +1,20 @@
+export type Screen =
+  | 'splash'
+  | 'login'
+  | 'signup'
+  | 'onboarding'
+  | 'dashboard'
+  | 'subjects'
+  | 'study'
+  | 'questions'
+  | 'flashcards'
+  | 'ai'
+  | 'stats'
+  | 'profile'
+  | 'settings'
+  | 'my-contests'
+  | 'contest-catalog'
+  | 'contest-detail'
+  | 'contest-config'
+
+export type Navigate = (screen: Screen) => void

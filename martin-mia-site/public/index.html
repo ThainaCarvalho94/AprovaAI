@@ -22,8 +22,8 @@
       <h1 class="hero__brand">Martin &amp; Mia</h1>
       <p class="hero__line">Presentes e rotinas simples, feitos com afeto.</p>
       <div class="hero__actions">
-        <a class="btn btn--solid" href="#produtos">Ver a linha</a>
-        <a class="btn btn--ghost" href="#kits">Conhecer os kits</a>
+        <a class="btn btn--solid" href="#encomenda">Fazer encomenda</a>
+        <a class="btn btn--ghost" href="#produtos">Ver a linha</a>
       </div>
     </div>
   </header>
@@ -52,56 +52,72 @@
       <div class="wrap">
         <p class="kicker reveal">Personalização</p>
         <h2 class="h2 reveal" id="produtos-titulo">Peças para o cotidiano</h2>
-        <p class="lede reveal">Canecas, tecidos, cerâmica e acessórios — sempre com a assinatura do Martin e da Mia.</p>
+        <p class="lede reveal">Toque em “Quero este” para montar sua encomenda. Personalizamos com carinho.</p>
 
         <div class="products">
-          <article class="product reveal">
+          <article class="product reveal" data-product-id="blusa" data-product-name="Blusa / tecido">
             <figure class="product__img">
               <img src="images/produto-blusa.jpg" alt="Blusa personalizada Martin & Mia na sacola kraft" width="800" height="600" loading="lazy" />
             </figure>
             <div>
               <h3 class="product__name">Blusas e tecidos</h3>
               <p class="product__text">Leves, acolhedoras, embaladas na sacola kraft com tag e cartão de patinhas.</p>
+              <button type="button" class="btn btn--espresso btn--sm js-add" data-id="blusa" data-name="Blusa / tecido">Quero este</button>
             </div>
           </article>
 
-          <article class="product reveal">
+          <article class="product reveal" data-product-id="caneca" data-product-name="Caneca">
             <figure class="product__img">
               <img src="images/produto-caneca.jpg" alt="Caneca personalizada na caixa kraft com etiqueta redonda" width="800" height="600" loading="lazy" />
             </figure>
             <div>
-              <h3 class="product__name">Canecas e xícaras</h3>
+              <h3 class="product__name">Canecas</h3>
               <p class="product__text">Cerâmica creme, arte delicada e o selo “feito com afeto” no fecho do presente.</p>
+              <button type="button" class="btn btn--espresso btn--sm js-add" data-id="caneca" data-name="Caneca">Quero este</button>
             </div>
           </article>
 
-          <article class="product reveal">
+          <article class="product reveal" data-product-id="xicara" data-product-name="Xícara">
+            <figure class="product__img">
+              <img src="images/produto-caneca.jpg" alt="Xícara personalizada Martin & Mia" width="800" height="600" loading="lazy" />
+            </figure>
+            <div>
+              <h3 class="product__name">Xícaras</h3>
+              <p class="product__text">Escala mais íntima — ideal para o café ou o chá do dia.</p>
+              <button type="button" class="btn btn--espresso btn--sm js-add" data-id="xicara" data-name="Xícara">Quero este</button>
+            </div>
+          </article>
+
+          <article class="product reveal" data-product-id="garrafinha" data-product-name="Garrafinha">
             <figure class="product__img">
               <img src="images/produto-garrafinha.jpg" alt="Garrafinha personalizada em sleeve kraft" width="600" height="800" loading="lazy" />
             </figure>
             <div>
               <h3 class="product__name">Garrafinhas e copos</h3>
               <p class="product__text">Para o ritmo do dia — hidratação com a mesma estética serena da marca.</p>
+              <button type="button" class="btn btn--espresso btn--sm js-add" data-id="garrafinha" data-name="Garrafinha / copo">Quero este</button>
             </div>
           </article>
 
-          <article class="product reveal">
+          <article class="product reveal" data-product-id="piso" data-product-name="Piso cerâmico">
             <figure class="product__img">
               <img src="images/produto-piso.jpg" alt="Piso cerâmico personalizado na caixa rasa" width="800" height="600" loading="lazy" />
             </figure>
             <div>
               <h3 class="product__name">Pisos e cerâmica</h3>
               <p class="product__text">Peças planas, protegidas com cuidado, para deixar o afeto também no ambiente.</p>
+              <button type="button" class="btn btn--espresso btn--sm js-add" data-id="piso" data-name="Piso cerâmico">Quero este</button>
             </div>
           </article>
 
-          <article class="product reveal">
+          <article class="product reveal" data-product-id="bag" data-product-name="Bag customizada">
             <figure class="product__img">
               <img src="images/produto-bag.jpg" alt="Bag customizada Martin & Mia embrulhada" width="800" height="600" loading="lazy" />
             </figure>
             <div>
               <h3 class="product__name">Bags customizadas</h3>
               <p class="product__text">A bag vira o próprio presente — ou o continente de um kit completo.</p>
+              <button type="button" class="btn btn--espresso btn--sm js-add" data-id="bag" data-name="Bag customizada">Quero este</button>
             </div>
           </article>
         </div>
@@ -124,6 +140,7 @@
               <li>Coleira com plaquinha</li>
               <li>Potinho de cerâmica</li>
             </ul>
+            <button type="button" class="btn btn--espresso btn--sm js-add" data-id="kit-pet" data-name="Kit Pet">Quero este kit</button>
           </article>
 
           <article class="kit reveal">
@@ -135,7 +152,41 @@
               <li>Garrafinha</li>
               <li>Pouch</li>
             </ul>
+            <button type="button" class="btn btn--espresso btn--sm js-add" data-id="kit-corrida" data-name="Kit Corrida">Quero este kit</button>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--creme" id="encomenda" aria-labelledby="encomenda-titulo">
+      <div class="wrap">
+        <p class="kicker reveal">Encomenda</p>
+        <h2 class="h2 reveal" id="encomenda-titulo">Monte o seu pedido</h2>
+        <p class="lede reveal">Selecione os itens acima, ajuste as quantidades e envie. Conversamos com calma sobre a personalização.</p>
+
+        <div class="order reveal">
+          <div class="order__panel">
+            <h3 class="order__heading">Sua seleção</h3>
+            <ul class="order__list" id="order-list" aria-live="polite"></ul>
+            <p class="order__empty" id="order-empty">Nenhum item ainda. Escolha em Produtos ou Kits.</p>
+          </div>
+
+          <form class="order__form" id="order-form" novalidate>
+            <label class="field">
+              <span>Seu nome</span>
+              <input type="text" name="nome" id="order-nome" autocomplete="name" required placeholder="Como podemos te chamar?" />
+            </label>
+            <label class="field">
+              <span>WhatsApp</span>
+              <input type="tel" name="telefone" id="order-telefone" autocomplete="tel" required placeholder="Seu número para retorno" />
+            </label>
+            <label class="field">
+              <span>Personalização (opcional)</span>
+              <textarea name="notas" id="order-notas" rows="4" placeholder="Nome do pet, inicial, frase, cores… o que gostaria em cada peça"></textarea>
+            </label>
+            <p class="order__hint" id="order-hint" hidden></p>
+            <button type="submit" class="btn btn--espresso" id="order-submit">Enviar encomenda</button>
+          </form>
         </div>
       </div>
     </section>
@@ -167,6 +218,11 @@
   <footer>
     <p>Martin &amp; Mia · protótipo de vitrine · feito com afeto</p>
   </footer>
+
+  <aside class="order-bar" id="order-bar" hidden>
+    <p class="order-bar__text"><span id="order-count">0</span> item(ns) na encomenda</p>
+    <a class="btn btn--solid btn--sm" href="#encomenda">Ver pedido</a>
+  </aside>
 
   <script src="script.js"></script>
 </body>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Martin & Mia — Artes e PDF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Lora:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --linho: #E5DCCB;
+      --creme: #F5EFE6;
+      --espresso: #3B2F2A;
+      --salvia: #7F8E7A;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      color: var(--espresso);
+      background:
+        radial-gradient(ellipse 120% 80% at 10% -10%, #fff8ef 0%, transparent 55%),
+        radial-gradient(ellipse 90% 70% at 100% 0%, #e8efE4 0%, transparent 45%),
+        linear-gradient(180deg, var(--creme) 0%, var(--linho) 100%);
+      min-height: 100vh;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    .brand {
+      font-family: Lora, Georgia, serif;
+      font-size: clamp(2rem, 7vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.35rem;
+    }
+    .tag {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--salvia);
+      margin: 0 0 1.5rem;
+    }
+    .lead {
+      font-size: 1rem;
+      line-height: 1.55;
+      max-width: 36rem;
+      margin: 0 0 2rem;
+    }
+    .card {
+      background: rgba(245, 239, 230, 0.85);
+      border: 1px solid rgba(59, 47, 42, 0.12);
+      border-radius: 18px;
+      padding: 1.25rem 1.2rem 1.35rem;
+      margin-bottom: 1rem;
+      backdrop-filter: blur(6px);
+    }
+    .card h2 {
+      font-family: Lora, Georgia, serif;
+      font-size: 1.2rem;
+      margin: 0 0 0.4rem;
+    }
+    .card p {
+      margin: 0 0 1rem;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: rgba(59, 47, 42, 0.85);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 48px;
+      padding: 0.75rem 1.15rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: var(--espresso);
+      color: var(--creme);
+      width: 100%;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn.secondary {
+      background: transparent;
+      color: var(--espresso);
+      border: 1.5px solid rgba(59, 47, 42, 0.35);
+      margin-top: 0.55rem;
+    }
+    .list {
+      display: grid;
+      gap: 0.55rem;
+    }
+    .list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--espresso);
+      background: #fff;
+      border: 1px solid rgba(59, 47, 42, 0.1);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font-size: 0.9rem;
+      min-height: 48px;
+    }
+    .list a span.meta {
+      color: var(--salvia);
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+    .hint {
+      margin-top: 1.75rem;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: rgba(59, 47, 42, 0.75);
+    }
+    details {
+      margin-top: 0.75rem;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      padding: 0.5rem 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="brand">Martin & Mia</h1>
+    <p class="tag">feito com afeto</p>
+    <p class="lead">Baixe o PDF com medidas e as artes sem fundo direto no celular. Toque, aguarde o download e salve em Arquivos / Downloads.</p>
+
+    <section class="card">
+      <h2>PDF — briefing completo</h2>
+      <p>Medidas, cores, embalagens e instruções para gráfica ou casa (~4 MB).</p>
+      <a class="btn" href="pdf/Martin-Mia-Briefing-Grafica.pdf" download>Baixar PDF</a>
+      <a class="btn secondary" href="pdf/Martin-Mia-Briefing-Grafica.pdf" target="_blank" rel="noopener">Abrir no navegador</a>
+    </section>
+
+    <section class="card">
+      <h2>Artes sem fundo (PNG)</h2>
+      <p>Para personalizar caneca, blusa, bag, pet, piso, garrafinha e mais.</p>
+      <div class="list">
+        <a href="transparentes/01b-martin-mia-caes-rembg.png" download><span>Martin & Mia (cães)</span><span class="meta">PNG</span></a>
+        <a href="transparentes/03-arte-caneca-xicara.png" download><span>Caneca / xícara</span><span class="meta">PNG</span></a>
+        <a href="transparentes/04-arte-garrafinha-copo.png" download><span>Garrafinha / copo</span><span class="meta">PNG</span></a>
+        <a href="transparentes/05-arte-blusa.png" download><span>Blusa</span><span class="meta">PNG</span></a>
+        <a href="transparentes/06-arte-piso.png" download><span>Piso</span><span class="meta">PNG</span></a>
+        <a href="transparentes/07-arte-bag.png" download><span>Bag</span><span class="meta">PNG</span></a>
+        <a href="transparentes/08-arte-bandana-pet.png" download><span>Bandana pet</span><span class="meta">PNG</span></a>
+        <a href="transparentes/11-arte-potinho-pet.png" download><span>Potinho pet</span><span class="meta">PNG</span></a>
+        <a href="transparentes/12-arte-pouch-corrida.png" download><span>Pouch corrida</span><span class="meta">PNG</span></a>
+        <a href="transparentes/02-patinhas-coracao-folhas.png" download><span>Patinhas / folhas</span><span class="meta">PNG</span></a>
+        <a href="transparentes/09-etiqueta-redonda.png" download><span>Etiqueta redonda</span><span class="meta">PNG</span></a>
+        <a href="transparentes/10-cartao-patinhas.png" download><span>Cartão patinhas</span><span class="meta">PNG</span></a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Mais arquivos</h2>
+      <details>
+        <summary>Artes planas de embalagem</summary>
+        <div class="list" style="margin-top:0.6rem">
+          <a href="planas/print-01-etiqueta-redonda.jpg" download><span>Etiqueta (JPG)</span><span class="meta">JPG</span></a>
+          <a href="planas/print-02-cartao-patinhas.jpg" download><span>Cartão (JPG)</span><span class="meta">JPG</span></a>
+          <a href="planas/print-03-tag-agradecimento.jpg" download><span>Tag</span><span class="meta">JPG</span></a>
+          <a href="planas/print-04-padrao-seda.jpg" download><span>Padrão seda</span><span class="meta">JPG</span></a>
+          <a href="planas/print-05-arte-sacola.jpg" download><span>Arte sacola</span><span class="meta">JPG</span></a>
+          <a href="planas/print-07-selo-caixa-kit-pet.jpg" download><span>Selo Kit Pet</span><span class="meta">JPG</span></a>
+          <a href="planas/print-08-selo-caixa-kit-corrida.jpg" download><span>Selo Kit Corrida</span><span class="meta">JPG</span></a>
+        </div>
+      </details>
+      <details>
+        <summary>Folhas A4 para imprimir em casa</summary>
+        <div class="list" style="margin-top:0.6rem">
+          <a href="a4/A4-01-etiquetas-redondas.png" download><span>A4 Etiquetas</span><span class="meta">PNG</span></a>
+          <a href="a4/A4-02-cartao-e-tags.png" download><span>A4 Cartão e tags</span><span class="meta">PNG</span></a>
+          <a href="a4/A4-03-padrao-seda.png" download><span>A4 Padrão seda</span><span class="meta">PNG</span></a>
+          <a href="a4/A4-04-kits-cards-selos.png" download><span>A4 Kits</span><span class="meta">PNG</span></a>
+          <a href="a4/A4-05-sacola-e-caes.png" download><span>A4 Sacola e cães</span><span class="meta">PNG</span></a>
+        </div>
+      </details>
+    </section>
+
+    <p class="hint">
+      No iPhone: toque em Baixar → compartilhe → Salvar em Arquivos.<br />
+      No Android: toque em Baixar → abra a notificação → salve em Downloads.<br />
+      Se o app Cursor não abrir o PDF, use esta página no Chrome ou Safari.
+    </p>
+  </main>
+</body>
+</html>

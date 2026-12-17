@@ -1,7 +1,6 @@
 (() => {
-  // WhatsApp da marca com DDI+DDD, só números. Ex.: "5511999999999"
-  // Vazio = copia o pedido para colar no WhatsApp.
-  const WHATSAPP_NUMERO = "";
+  // WhatsApp da marca com DDI+DDD, só números.
+  const WHATSAPP_NUMERO = "5521984026141";
 
   const TYPE_LABEL = {
     pronto: "Pronto",
@@ -234,17 +233,12 @@
       await navigator.clipboard.writeText(message);
       if (hint) {
         hint.hidden = false;
-        hint.textContent =
-          "Pedido copiado! Cole no WhatsApp da Martin & Mia. (Com o número oficial no site, o envio será direto.)";
+        hint.textContent = "Não abrimos o WhatsApp automaticamente; o pedido foi copiado para você colar.";
       }
-      if (submitBtn) submitBtn.textContent = "Pedido copiado";
-      setTimeout(() => {
-        if (submitBtn) submitBtn.textContent = "Enviar pedido";
-      }, 2200);
     } catch {
       if (hint) {
         hint.hidden = false;
-        hint.textContent = "Não foi possível copiar. Anote os itens e fale conosco.";
+        hint.textContent = "Não foi possível abrir o WhatsApp. Anote os itens e fale conosco.";
       }
     }
   });

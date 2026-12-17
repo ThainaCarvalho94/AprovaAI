@@ -156,24 +156,91 @@ a {
 .btn--espresso {
   background: var(--espresso);
   color: var(--creme);
-  border: none;
+  border: 1.5px solid var(--espresso);
   cursor: pointer;
   font-family: inherit;
 }
 
 .btn--espresso.is-added {
   background: var(--salvia);
+  border-color: var(--salvia);
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--espresso);
+  border: 1.5px solid rgba(59, 47, 42, 0.35);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn--outline.is-added {
+  border-color: var(--salvia);
+  color: var(--salvia);
 }
 
 .btn--sm {
   min-height: 2.5rem;
   padding: 0.55rem 1.1rem;
   font-size: 0.88rem;
-  margin-top: 0.85rem;
 }
 
 button.btn {
   font-family: inherit;
+}
+
+.product__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.paths {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+@media (min-width: 720px) {
+  .paths {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.path {
+  display: block;
+  text-decoration: none;
+  padding: 1.35rem 1.25rem;
+  background: rgba(245, 239, 230, 0.7);
+  border: 1px solid rgba(59, 47, 42, 0.12);
+  border-radius: 16px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.path:hover {
+  border-color: var(--salvia);
+  transform: translateY(-2px);
+}
+
+.path__label {
+  margin: 0 0 0.35rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  color: var(--salvia);
+  font-size: 1.1rem;
+}
+
+.path__title {
+  font-family: Lora, Georgia, serif;
+  font-size: 1.45rem;
+  margin: 0 0 0.45rem;
+}
+
+.path__text {
+  margin: 0;
+  color: var(--espresso-soft);
+  font-size: 0.95rem;
 }
 
 /* ——— Sections ——— */
@@ -443,6 +510,69 @@ button.btn {
 .order__item-name {
   font-weight: 600;
   margin: 0;
+}
+
+.order__badge {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+
+.order__badge--pronto {
+  background: rgba(127, 142, 122, 0.2);
+  color: #556355;
+}
+
+.order__badge--personalizar {
+  background: rgba(59, 47, 42, 0.1);
+  color: var(--espresso);
+}
+
+.order__intent {
+  border: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.order__intent legend {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.55rem;
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-weight: 400;
+  font-size: 0.92rem;
+  margin-bottom: 0.45rem;
+  cursor: pointer;
+}
+
+.choice input {
+  margin-top: 0.2rem;
+}
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--espresso-soft);
+  margin: 0.4rem 0 1rem;
+  cursor: pointer;
+}
+
+.consent input {
+  margin-top: 0.25rem;
+  flex-shrink: 0;
 }
 
 .order__qty {

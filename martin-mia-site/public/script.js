@@ -1,7 +1,12 @@
 (() => {
-  // Coloque o WhatsApp da marca com DDI+DDD, só números. Ex.: "5511999999999"
-  // Enquanto estiver vazio, o pedido é copiado para a área de transferência.
+  // WhatsApp da marca com DDI+DDD, só números. Ex.: "5511999999999"
+  // Vazio = copia o pedido para colar no WhatsApp.
   const WHATSAPP_NUMERO = "";
+
+  const TYPE_LABEL = {
+    pronto: "Pronto",
+    personalizar: "Personalizar",
+  };
 
   const cart = new Map();
 
@@ -12,6 +17,7 @@
   const form = document.getElementById("order-form");
   const hint = document.getElementById("order-hint");
   const submitBtn = document.getElementById("order-submit");
+  const notasLabel = document.getElementById("notas-label");
 
   function totalQty() {
     let n = 0;
@@ -21,18 +27,31 @@
     return n;
   }
 
+  function hasCustom() {
+    return [...cart.values()].some((i) => i.type === "personalizar");
+  }
+
+  function syncNotasLabel() {
+    if (!notasLabel) return;
+    if (hasCustom()) {
+      notasLabel.textContent = "Detalhes da personalização";
+    } else {
+      notasLabel.textContent = "Detalhes do pedido (opcional)";
+    }
+  }
+
+  function defaultButtonLabel(btn) {
+    const type = btn.dataset.type;
+    const isKit = (btn.dataset.id || "").includes("kit");
+    if (type === "pronto") return isKit ? "Comprar kit pronto" : "Comprar pronto";
+    return isKit ? "Personalizar kit" : "Personalizar";
+  }
+
   function syncAddButtons() {
     document.querySelectorAll(".js-add").forEach((btn) => {
-      const id = btn.dataset.id;
-      const on = cart.has(id);
+      const on = cart.has(btn.dataset.id);
       btn.classList.toggle("is-added", on);
-      btn.textContent = on
-        ? btn.dataset.id?.startsWith("kit")
-          ? "No pedido"
-          : "No pedido"
-        : btn.dataset.id?.startsWith("kit")
-          ? "Quero este kit"
-          : "Quero este";
+      btn.textContent = on ? "No pedido" : defaultButtonLabel(btn);
     });
   }
 
@@ -40,14 +59,20 @@
     if (!listEl) return;
     listEl.innerHTML = "";
     const items = [...cart.values()];
-
     if (emptyEl) emptyEl.style.display = items.length ? "none" : "block";
 
     items.forEach((item) => {
+      const badgeClass =
+        item.type === "personalizar"
+          ? "order__badge order__badge--personalizar"
+          : "order__badge order__badge--pronto";
       const li = document.createElement("li");
       li.className = "order__item";
       li.innerHTML = `
-        <p class="order__item-name">${item.name}</p>
+        <p class="order__item-name">
+          ${item.name}
+          <span class="${badgeClass}">${TYPE_LABEL[item.type] || item.type}</span>
+        </p>
         <div class="order__qty">
           <button type="button" data-action="dec" data-id="${item.id}" aria-label="Diminuir">−</button>
           <span>${item.qty}</span>
@@ -66,13 +91,14 @@
       document.body.classList.toggle("has-order-bar", show);
     }
     syncAddButtons();
+    syncNotasLabel();
   }
 
-  function addItem(id, name) {
+  function addItem(id, name, type) {
     if (!id || !name) return;
     const current = cart.get(id);
     if (current) current.qty += 1;
-    else cart.set(id, { id, name, qty: 1 });
+    else cart.set(id, { id, name, type: type || "pronto", qty: 1 });
     render();
   }
 
@@ -86,11 +112,7 @@
 
   document.querySelectorAll(".js-add").forEach((btn) => {
     btn.addEventListener("click", () => {
-      addItem(btn.dataset.id, btn.dataset.name);
-      const order = document.getElementById("encomenda");
-      if (order && totalQty() === 1) {
-        // first item: gentle nudge without forcing jump every time
-      }
+      addItem(btn.dataset.id, btn.dataset.name, btn.dataset.type);
     });
   });
 
@@ -101,31 +123,51 @@
     const action = t.dataset.action;
     if (!id || !action) return;
     const item = cart.get(id);
-    if (!item && action !== "remove") return;
-    if (action === "inc") setQty(id, item.qty + 1);
-    if (action === "dec") setQty(id, item.qty - 1);
+    if (action === "inc" && item) setQty(id, item.qty + 1);
+    if (action === "dec" && item) setQty(id, item.qty - 1);
     if (action === "remove") {
       cart.delete(id);
       render();
     }
   });
 
-  function buildMessage({ nome, telefone, notas }) {
+  function selectedIntent() {
+    const el = form?.querySelector('input[name="intent"]:checked');
+    return el ? el.value : "compra";
+  }
+
+  function intentLabel(value) {
+    if (value === "personalizar") return "Solicitação de personalização";
+    if (value === "misto") return "Compra + personalização";
+    return "Compra de itens prontos";
+  }
+
+  function buildMessage({ nome, telefone, notas, intent }) {
     const lines = [
-      "Olá! Gostaria de fazer uma encomenda Martin & Mia.",
+      "Olá! Pedido Martin & Mia.",
       "",
+      `Tipo: ${intentLabel(intent)}`,
       `Nome: ${nome}`,
       `WhatsApp: ${telefone}`,
       "",
       "Itens:",
     ];
-    cart.forEach((item) => {
-      lines.push(`• ${item.name} — qtd ${item.qty}`);
-    });
-    if (notas) {
-      lines.push("", "Personalização:", notas);
+
+    const prontos = [...cart.values()].filter((i) => i.type === "pronto");
+    const perso = [...cart.values()].filter((i) => i.type === "personalizar");
+
+    if (prontos.length) {
+      lines.push("— Itens prontos (compra) —");
+      prontos.forEach((item) => lines.push(`• ${item.name} — qtd ${item.qty}`));
     }
-    lines.push("", "feito com afeto");
+    if (perso.length) {
+      lines.push("— Personalização (solicitação) —");
+      perso.forEach((item) => lines.push(`• ${item.name} — qtd ${item.qty}`));
+    }
+    if (notas) {
+      lines.push("", "Detalhes:", notas);
+    }
+    lines.push("", "Autorizo contato para valores, prazo e pagamento.", "", "feito com afeto");
     return lines.join("\n");
   }
 
@@ -139,7 +181,7 @@
     if (cart.size === 0) {
       if (hint) {
         hint.hidden = false;
-        hint.textContent = "Selecione ao menos um produto ou kit.";
+        hint.textContent = "Selecione ao menos um item (pronto ou personalizar).";
       }
       return;
     }
@@ -147,16 +189,36 @@
     const nome = document.getElementById("order-nome")?.value.trim() || "";
     const telefone = document.getElementById("order-telefone")?.value.trim() || "";
     const notas = document.getElementById("order-notas")?.value.trim() || "";
+    const consent = document.getElementById("order-consent");
+    const intent = selectedIntent();
 
     if (!nome || !telefone) {
       if (hint) {
         hint.hidden = false;
-        hint.textContent = "Preencha nome e WhatsApp para continuarmos.";
+        hint.textContent = "Preencha nome e WhatsApp.";
       }
       return;
     }
 
-    const message = buildMessage({ nome, telefone, notas });
+    if (consent && !consent.checked) {
+      if (hint) {
+        hint.hidden = false;
+        hint.textContent = "Marque a autorização de contato para enviar o pedido.";
+      }
+      return;
+    }
+
+    if (hasCustom() && !notas) {
+      if (hint) {
+        hint.hidden = false;
+        hint.textContent =
+          "Para personalização, conte o que deseja (nome, frase, cores…).";
+      }
+      document.getElementById("order-notas")?.focus();
+      return;
+    }
+
+    const message = buildMessage({ nome, telefone, notas, intent });
 
     if (WHATSAPP_NUMERO) {
       const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(message)}`;
@@ -173,24 +235,22 @@
       if (hint) {
         hint.hidden = false;
         hint.textContent =
-          "Pedido copiado! Cole no WhatsApp da Martin & Mia para enviar. (Quando o número oficial estiver no site, o envio será direto.)";
+          "Pedido copiado! Cole no WhatsApp da Martin & Mia. (Com o número oficial no site, o envio será direto.)";
       }
       if (submitBtn) submitBtn.textContent = "Pedido copiado";
       setTimeout(() => {
-        if (submitBtn) submitBtn.textContent = "Enviar encomenda";
+        if (submitBtn) submitBtn.textContent = "Enviar pedido";
       }, 2200);
     } catch {
       if (hint) {
         hint.hidden = false;
-        hint.textContent =
-          "Não foi possível copiar automaticamente. Anote os itens e fale conosco pelo WhatsApp.";
+        hint.textContent = "Não foi possível copiar. Anote os itens e fale conosco.";
       }
     }
   });
 
   render();
 
-  // Reveal on scroll
   const nodes = document.querySelectorAll(".reveal");
   if (!nodes.length) return;
 

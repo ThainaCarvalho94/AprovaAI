@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rocha Bazza — Vídeo Reels v2</title>
+  <style>
+    :root {
+      --blue: #0e5ac4;
+      --blue-dark: #08378c;
+      --red: #dc1e28;
+      --yellow: #ffd600;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      background: #08378c;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 48px;
+    }
+    main {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    h1 { margin: 0; font-size: 1.6rem; text-align: center; }
+    .badge {
+      align-self: center;
+      background: var(--yellow);
+      color: #111;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+    p { margin: 0; text-align: center; opacity: 0.95; line-height: 1.4; }
+    video {
+      width: 100%;
+      border-radius: 16px;
+      background: #000;
+      max-height: 70vh;
+    }
+    .actions { display: flex; flex-direction: column; gap: 10px; }
+    a.btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 14px 16px;
+      border-radius: 999px;
+      color: #111;
+      background: var(--yellow);
+    }
+    a.btn.secondary { background: #fff; color: var(--blue-dark); }
+    a.btn.cta { background: var(--red); color: #fff; }
+    .note { font-size: 0.85rem; opacity: 0.9; text-align: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="badge">VERSÃO MODERNA · ÁUDIO + DESIGN CLEAN</div>
+    <h1>ROCHA BAZZA</h1>
+    <p>Reels moderno: tipografia clean, sem panfleto</p>
+    <video
+      id="player"
+      controls
+      playsinline
+      preload="auto"
+      poster="/__cursor/assets/capa.jpg"
+      src="/__cursor/assets/ventilador-voa-reels.mp4"
+    ></video>
+    <p class="note">Toque no ▶ e suba o volume. No iPhone, tire do silencioso (switch lateral).</p>
+    <div class="actions">
+      <a class="btn cta" download="rocha-bazza-ventilador-voa-reels.mp4" href="/__cursor/assets/ventilador-voa-reels.mp4">
+        Baixar vídeo (leve · ~5 MB)
+      </a>
+      <a class="btn" download="rocha-bazza-ventilador-voa-reels-hd.mp4" href="/__cursor/assets/ventilador-voa-reels-hd.mp4">
+        Baixar em HD (~16 MB)
+      </a>
+      <a class="btn secondary" download="legenda-instagram.txt" href="/__cursor/assets/legenda.txt">
+        Baixar legenda do Instagram
+      </a>
+    </div>
+    <p class="note">No celular: toque e segure no vídeo → Salvar vídeo.</p>
+  </main>
+  <script>
+    const v = document.getElementById('player');
+    v.muted = false;
+    v.volume = 1;
+    v.addEventListener('play', () => { v.muted = false; v.volume = 1; });
+  </script>
+</body>
+</html>

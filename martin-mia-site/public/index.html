@@ -152,15 +152,44 @@
     .lede { margin: 0; max-width: 40rem; }
 
     .hero {
-      padding: clamp(2.5rem, 7vw, 4.5rem) var(--pad) clamp(3rem, 8vw, 5rem);
+      position: relative;
+      min-height: 100svh;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      color: var(--creme);
     }
 
-    .hero__grid {
+    .hero__media {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+    }
+
+    .hero__veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(59, 47, 42, 0.18) 0%,
+        rgba(59, 47, 42, 0.28) 40%,
+        rgba(59, 47, 42, 0.72) 100%
+      );
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 1;
       width: min(100%, var(--max));
       margin: 0 auto;
-      display: grid;
-      gap: 2rem;
-      align-items: center;
+      padding: var(--pad);
+      padding-bottom: clamp(2.5rem, 8vh, 4.5rem);
     }
 
     .hero h1 {
@@ -168,6 +197,7 @@
       font-size: clamp(2rem, 5.5vw, 3.35rem);
       line-height: 1.12;
       max-width: 14ch;
+      color: var(--creme);
     }
 
     .hero__sub {
@@ -175,7 +205,19 @@
       font-family: "Cormorant Garamond", serif;
       font-style: italic;
       font-size: 1.35rem;
-      color: var(--salvia);
+      color: var(--creme);
+    }
+
+    .hero .btn {
+      background: var(--creme);
+      color: var(--espresso);
+      border-color: var(--creme);
+    }
+
+    .hero .btn--ghost {
+      background: transparent;
+      color: var(--creme);
+      border-color: var(--creme);
     }
 
     .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
@@ -221,10 +263,13 @@
 
     .media img { width: 100%; height: auto; }
 
-    .hero .media img {
-      object-fit: contain;
-      max-height: 28rem;
-      margin-inline: auto;
+    .card .media img,
+    .line-ambient img,
+    #embalagem .media img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 10px;
     }
 
     .placeholder {
@@ -410,7 +455,7 @@
     .soon { margin: 0; font-size: 0.92rem; }
 
     @media (min-width: 840px) {
-      .hero__grid, .origin, .order, .footer__grid { grid-template-columns: 1.05fr 0.95fr; }
+      .origin, .order, .footer__grid { grid-template-columns: 1.05fr 0.95fr; }
       .grid--3 { grid-template-columns: repeat(3, 1fr); }
       .grid--2 { grid-template-columns: repeat(2, 1fr); }
     }
@@ -469,18 +514,16 @@
 
   <main>
     <section class="hero" id="inicio" aria-labelledby="inicio-titulo">
-      <div class="hero__grid">
-        <div>
-          <h1 id="inicio-titulo">Presentes e rotinas simples, feitos com afeto.</h1>
-          <p class="hero__sub">Peças para o dia a dia, com calma e carinho.</p>
-          <div class="actions">
-            <a class="btn" href="#linha">Ver a linha</a>
-            <a class="btn btn--ghost" href="#como-pedir">Como pedir</a>
-          </div>
-        </div>
-        <div class="media" data-photo>
-          <img src="assets/logo-martin-mia.png" alt="Ilustração do Martin e da Mia com a assinatura Martin e Mia" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" hidden />
-          <div class="placeholder">Espaço reservado para foto real</div>
+      <div class="hero__media">
+        <img src="assets/capa-embalagem.jpg" alt="Sacolas kraft e presente embalado da Martin e Mia, com a etiqueta redonda" width="1254" height="1254" loading="eager" fetchpriority="high" decoding="async" />
+        <div class="hero__veil"></div>
+      </div>
+      <div class="hero__content">
+        <h1 id="inicio-titulo">Presentes e rotinas simples, feitos com afeto.</h1>
+        <p class="hero__sub">Peças para o dia a dia, com calma e carinho.</p>
+        <div class="actions">
+          <a class="btn" href="#linha">Ver a linha</a>
+          <a class="btn btn--ghost" href="#como-pedir">Como pedir</a>
         </div>
       </div>
     </section>
@@ -501,13 +544,14 @@
         <h2 id="linha-titulo">Peças para o cotidiano</h2>
         <p class="lede">Compre a versão pronta ou peça personalização. O valor é combinado na conversa.</p>
         <figure class="line-ambient media" data-photo>
-          <img src="assets/linha-caneca-piso.png" alt="Ambientação da linha com caneca e piso cerâmico" width="1200" height="640" loading="lazy" decoding="async" hidden />
-          <div class="placeholder">Espaço reservado para foto real</div>
+          <img src="assets/linha-caneca-piso.jpg" alt="Caneca e piso cerâmico da linha Martin e Mia" width="1706" height="640" loading="lazy" decoding="async" />
         </figure>
 
         <div class="grid grid--3" id="linha-cards">
           <article class="card">
-            <div class="media placeholder">Espaço reservado para foto real</div>
+            <div class="media">
+              <img src="assets/blusa.jpg" alt="Blusa personalizada Martin e Mia na sacola kraft" width="1152" height="864" loading="lazy" decoding="async" />
+            </div>
             <h3>Blusas e tecidos</h3>
             <p>Peças leves para o dia, com a arte da marca ou a sua dedicatória.</p>
             <p class="price">Valor sob consulta</p>
@@ -518,9 +562,8 @@
           </article>
 
           <article class="card">
-            <div class="media" data-photo>
-              <img src="assets/caneca.png" alt="Caneca personalizada Martin e Mia" width="800" height="800" loading="lazy" decoding="async" hidden />
-              <div class="placeholder">Espaço reservado para foto real</div>
+            <div class="media">
+              <img src="assets/caneca.jpg" alt="Caneca personalizada Martin e Mia na caixa kraft" width="1152" height="864" loading="lazy" decoding="async" />
             </div>
             <h3>Canecas</h3>
             <p>Cerâmica para o café da manhã, com acabamento delicado.</p>
@@ -532,7 +575,9 @@
           </article>
 
           <article class="card">
-            <div class="media placeholder">Espaço reservado para foto real</div>
+            <div class="media">
+              <img src="assets/xicara.jpg" alt="Xícara de cerâmica creme com a ilustração do Martin e da Mia" width="1152" height="864" loading="lazy" decoding="async" />
+            </div>
             <h3>Xícaras</h3>
             <p>Formato menor, para o chá ou o café com calma.</p>
             <p class="price">Valor sob consulta</p>
@@ -543,7 +588,9 @@
           </article>
 
           <article class="card">
-            <div class="media placeholder">Espaço reservado para foto real</div>
+            <div class="media">
+              <img src="assets/garrafinha.jpg" alt="Garrafinha personalizada Martin e Mia" width="864" height="1152" loading="lazy" decoding="async" />
+            </div>
             <h3>Garrafinhas e copos</h3>
             <p>Para acompanhar o ritmo do dia, no passeio ou no treino leve.</p>
             <p class="price">Valor sob consulta</p>
@@ -554,7 +601,9 @@
           </article>
 
           <article class="card">
-            <div class="media placeholder">Espaço reservado para foto real</div>
+            <div class="media">
+              <img src="assets/piso.jpg" alt="Piso cerâmico personalizado Martin e Mia" width="1152" height="864" loading="lazy" decoding="async" />
+            </div>
             <h3>Pisos e cerâmica</h3>
             <p>Peças planas para deixar o afeto também no ambiente.</p>
             <p class="price">Valor sob consulta</p>
@@ -565,7 +614,9 @@
           </article>
 
           <article class="card">
-            <div class="media placeholder">Espaço reservado para foto real</div>
+            <div class="media">
+              <img src="assets/bag.jpg" alt="Bag customizada Martin e Mia" width="1152" height="864" loading="lazy" decoding="async" />
+            </div>
             <h3>Bags customizadas</h3>
             <p>A bag pode ser o presente, ou levar o presente.</p>
             <p class="price">Valor sob consulta</p>
@@ -585,7 +636,9 @@
         <p class="lede">Dois kits, com poucas peças e a mesma embalagem.</p>
         <div class="grid grid--2">
           <article class="card">
-            <div class="media placeholder">Espaço reservado para foto real</div>
+            <div class="media">
+              <img src="assets/kit-pet.jpg" alt="Kit Pet com bandana, coleira e potinho" width="1152" height="864" loading="lazy" decoding="async" />
+            </div>
             <h3>Kit Pet</h3>
             <p>Para o pet e para quem cuida dele.</p>
             <ul class="kit-list">
@@ -601,7 +654,9 @@
             </div>
           </article>
           <article class="card">
-            <div class="media placeholder">Espaço reservado para foto real</div>
+            <div class="media">
+              <img src="assets/kit-corrida.jpg" alt="Kit Corrida com blusa, garrafinha e pouch" width="1152" height="864" loading="lazy" decoding="async" />
+            </div>
             <h3>Kit Corrida</h3>
             <p>Para um ritmo leve, sem pressa.</p>
             <ul class="kit-list">
@@ -626,13 +681,11 @@
         <h2 id="embalagem-titulo">Chega como presente</h2>
         <p class="lede">Papel, cordão e a etiqueta redonda fecham o gesto com calma.</p>
         <div class="grid grid--2" style="margin-top:1.5rem">
-          <figure class="media" data-photo style="margin:0">
-            <img src="assets/embalagem-presente.png" alt="Presente embalado com papel, cordão e etiqueta redonda" width="900" height="900" loading="lazy" decoding="async" hidden />
-            <div class="placeholder">Espaço reservado para foto real</div>
+          <figure class="media" style="margin:0">
+            <img src="assets/embalagem-presente.jpg" alt="Cartão com patinhas e a frase Que esse carinho encontre um lugar especial no seu dia" width="864" height="1152" loading="lazy" decoding="async" />
           </figure>
-          <figure class="media" data-photo style="margin:0">
-            <img src="assets/embalagem-sacolas.png" alt="Sacolas kraft prontas para presentear" width="900" height="900" loading="lazy" decoding="async" hidden />
-            <div class="placeholder">Espaço reservado para foto real</div>
+          <figure class="media" style="margin:0">
+            <img src="assets/embalagem-sacolas.jpg" alt="Sacolas kraft prontas para presentear" width="1254" height="1254" loading="lazy" decoding="async" />
           </figure>
         </div>
         <ul class="pack-list">

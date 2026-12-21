@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Martin &amp; Mia, feito com afeto</title>
+  <meta name="description" content="Martin &amp; Mia: presentes personalizados com leveza. Canecas, xícaras, blusas, pisos, garrafinhas, bags e kits." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Lora:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --linho: #E5DCCB;
+      --creme: #F5EFE6;
+      --espresso: #3B2F2A;
+      --salvia: #7F8E7A;
+      --max: 68rem;
+      --pad: clamp(1.15rem, 4vw, 2.25rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--espresso);
+      background: var(--creme);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.02rem;
+      line-height: 1.65;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    img[hidden], .placeholder[hidden] { display: none; }
+
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--espresso);
+      outline-offset: 3px;
+    }
+
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      background: var(--creme);
+      padding: 0.5rem 0.75rem;
+      z-index: 40;
+    }
+
+    .skip:focus { left: 1rem; top: 1rem; }
+
+    .trust {
+      background: var(--linho);
+      border-bottom: 1px solid var(--linho);
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+    }
+
+    .trust__list {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+      padding: 0.55rem var(--pad);
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.25rem;
+      justify-content: center;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--creme);
+      border-bottom: 1px solid var(--linho);
+    }
+
+    .site-header__bar {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+      padding: 0.85rem var(--pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: Lora, serif;
+      font-weight: 600;
+      font-size: 1.25rem;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .menu-btn {
+      display: none;
+      min-height: 2.6rem;
+      padding: 0.4rem 0.85rem;
+      border: 1px solid var(--espresso);
+      border-radius: 999px;
+      background: var(--creme);
+      color: var(--espresso);
+      font: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+    }
+
+    .nav a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav a:hover { border-bottom-color: var(--salvia); }
+
+    .wrap {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+    }
+
+    .section { padding: clamp(3rem, 8vw, 5.5rem) var(--pad); }
+
+    .section--linho { background: var(--linho); }
+
+    .kicker {
+      margin: 0 0 0.45rem;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--salvia);
+    }
+
+    h1, h2, h3 { font-family: Lora, serif; font-weight: 600; letter-spacing: -0.02em; }
+
+    h2 {
+      margin: 0 0 0.85rem;
+      font-size: clamp(1.7rem, 4vw, 2.35rem);
+      line-height: 1.2;
+      max-width: 18ch;
+    }
+
+    .lede { margin: 0; max-width: 40rem; }
+
+    .hero {
+      padding: clamp(2.5rem, 7vw, 4.5rem) var(--pad) clamp(3rem, 8vw, 5rem);
+    }
+
+    .hero__grid {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2rem, 5.5vw, 3.35rem);
+      line-height: 1.12;
+      max-width: 14ch;
+    }
+
+    .hero__sub {
+      margin: 0 0 1.4rem;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--salvia);
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      padding: 0.6rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid var(--espresso);
+      background: var(--espresso);
+      color: var(--creme);
+      text-decoration: none;
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn--ghost {
+      background: transparent;
+      color: var(--espresso);
+    }
+
+    .btn--sm {
+      min-height: 2.4rem;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.84rem;
+    }
+
+    .btn.is-added {
+      background: var(--salvia);
+      border-color: var(--salvia);
+    }
+
+    .media {
+      position: relative;
+      min-height: 12rem;
+    }
+
+    .media img { width: 100%; height: auto; }
+
+    .hero .media img {
+      object-fit: contain;
+      max-height: 28rem;
+      margin-inline: auto;
+    }
+
+    .placeholder {
+      display: grid;
+      place-items: center;
+      min-height: 12rem;
+      padding: 1.25rem;
+      border: 1px dashed var(--linho);
+      border-radius: 12px;
+      background: var(--linho);
+      color: var(--espresso);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    .section--linho .placeholder { background: var(--creme); }
+
+    .origin p + p { margin-top: 0.9rem; }
+
+    .line-ambient { margin: 1.5rem 0 0; }
+
+    .grid {
+      display: grid;
+      gap: 1.15rem;
+      margin-top: 1.75rem;
+    }
+
+    .card {
+      background: var(--creme);
+      border: 1px solid var(--linho);
+      border-radius: 14px;
+      padding: 0.9rem;
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .section--linho .card { background: var(--creme); }
+
+    .card h3 { margin: 0; font-size: 1.2rem; }
+
+    .card p { margin: 0; font-size: 0.95rem; }
+
+    .price {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      color: var(--salvia);
+    }
+
+    .card__actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+    .kit-list { margin: 0; padding-left: 1.1rem; }
+
+    .pack-list { margin: 1.25rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.85rem; }
+
+    .pack-list li {
+      border-top: 1px solid var(--linho);
+      padding-top: 0.85rem;
+    }
+
+    .steps, .faq { margin: 1.4rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.75rem; }
+
+    .step {
+      border: 1px solid var(--linho);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      background: var(--creme);
+    }
+
+    .step strong { display: block; font-family: Lora, serif; margin-bottom: 0.2rem; }
+
+    .faq__item { border-bottom: 1px solid var(--linho); }
+
+    .faq__btn {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: 0;
+      color: inherit;
+      font: inherit;
+      font-family: Lora, serif;
+      padding: 0.95rem 0;
+      cursor: pointer;
+    }
+
+    .faq__panel { padding: 0 0 1rem; }
+
+    .faq__panel[hidden] { display: none; }
+
+    label, legend { font-weight: 600; font-size: 0.92rem; }
+
+    input, textarea, select {
+      font: inherit;
+      color: var(--espresso);
+      background: var(--creme);
+      border: 1px solid var(--linho);
+      border-radius: 10px;
+      padding: 0.7rem 0.8rem;
+      width: 100%;
+    }
+
+    .field { display: grid; gap: 0.3rem; margin-bottom: 0.85rem; }
+
+    .order {
+      display: grid;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .panel {
+      border: 1px solid var(--linho);
+      border-radius: 14px;
+      padding: 1rem;
+      background: var(--creme);
+    }
+
+    .order__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.65rem; }
+
+    .order__item {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      align-items: center;
+      border-bottom: 1px solid var(--linho);
+      padding-bottom: 0.55rem;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-left: 0.35rem;
+      font-size: 0.75rem;
+      color: var(--salvia);
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+    }
+
+    .remove {
+      background: none;
+      border: 0;
+      color: var(--espresso);
+      font: inherit;
+      font-size: 0.85rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .choice, .consent {
+      display: flex;
+      gap: 0.55rem;
+      align-items: flex-start;
+      font-weight: 400;
+      margin-bottom: 0.45rem;
+    }
+
+    .choice input, .consent input { width: auto; margin-top: 0.25rem; }
+
+    fieldset { border: 0; margin: 0 0 0.9rem; padding: 0; }
+
+    .hint { min-height: 1.4rem; margin: 0.7rem 0 0; font-size: 0.92rem; }
+
+    .mail-form { margin-top: 1.25rem; max-width: 28rem; display: grid; gap: 0.55rem; }
+
+    footer {
+      padding: 2rem var(--pad) 2.4rem;
+      background: var(--linho);
+      border-top: 1px solid var(--linho);
+    }
+
+    .footer__grid { width: min(100%, var(--max)); margin: 0 auto; display: grid; gap: 1rem; }
+
+    .footer__brand { font-family: Lora, serif; font-size: 1.3rem; margin: 0; }
+
+    .afeto {
+      margin: 0.2rem 0 0;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      color: var(--salvia);
+    }
+
+    .footer nav { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; }
+
+    .footer a { text-decoration: none; font-size: 0.9rem; }
+
+    .soon { margin: 0; font-size: 0.92rem; }
+
+    @media (min-width: 840px) {
+      .hero__grid, .origin, .order, .footer__grid { grid-template-columns: 1.05fr 0.95fr; }
+      .grid--3 { grid-template-columns: repeat(3, 1fr); }
+      .grid--2 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 839px) {
+      .menu-btn { display: inline-flex; }
+      .nav {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        background: var(--creme);
+        border-bottom: 1px solid var(--linho);
+        padding: 0.75rem var(--pad) 1rem;
+        flex-direction: column;
+      }
+      .nav.is-open { display: flex; }
+      .site-header { position: sticky; }
+      .site-header__bar { position: relative; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#inicio">Ir ao conteúdo</a>
+
+  <div class="trust">
+    <ul class="trust__list">
+      <li>Feito com afeto</li>
+      <li>Embalagem para presentear</li>
+      <li>Personalização sob consulta</li>
+      <li>Atendimento por conversa</li>
+    </ul>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header__bar">
+      <a class="brand" href="#inicio">Martin &amp; Mia</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav class="nav" id="menu" aria-label="Seções">
+        <a href="#inicio">Início</a>
+        <a href="#linha">A linha</a>
+        <a href="#kits">Kits</a>
+        <a href="#embalagem">Embalagem</a>
+        <a href="#origem">Nossa origem</a>
+        <a href="#como-pedir">Como pedir</a>
+        <a href="#pedido">Pedido</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="inicio-titulo">
+      <div class="hero__grid">
+        <div>
+          <h1 id="inicio-titulo">Presentes e rotinas simples, feitos com afeto.</h1>
+          <p class="hero__sub">Peças para o dia a dia, com calma e carinho.</p>
+          <div class="actions">
+            <a class="btn" href="#linha">Ver a linha</a>
+            <a class="btn btn--ghost" href="#como-pedir">Como pedir</a>
+          </div>
+        </div>
+        <div class="media" data-photo>
+          <img src="assets/logo-martin-mia.png" alt="Ilustração do Martin e da Mia com a assinatura Martin e Mia" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" hidden />
+          <div class="placeholder">Espaço reservado para foto real</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--linho origin" id="origem" aria-labelledby="origem-titulo">
+      <div class="wrap">
+        <p class="kicker">Nossa origem</p>
+        <h2 id="origem-titulo">Martin e Mia</h2>
+        <p>Martin, chihuahua de pelo longo mini, e Mia, shih tzu mini.</p>
+        <p>A Martin &amp; Mia leva essa mesma leveza para peças personalizadas, sem pressa, sem frieza.</p>
+        <p>Cada peça acompanha rotinas simples: o café da manhã, o passeio, um presente que chega com calma.</p>
+      </div>
+    </section>
+
+    <section class="section" id="linha" aria-labelledby="linha-titulo">
+      <div class="wrap">
+        <p class="kicker">A linha</p>
+        <h2 id="linha-titulo">Peças para o cotidiano</h2>
+        <p class="lede">Compre a versão pronta ou peça personalização. O valor é combinado na conversa.</p>
+        <figure class="line-ambient media" data-photo>
+          <img src="assets/linha-caneca-piso.png" alt="Ambientação da linha com caneca e piso cerâmico" width="1200" height="640" loading="lazy" decoding="async" hidden />
+          <div class="placeholder">Espaço reservado para foto real</div>
+        </figure>
+
+        <div class="grid grid--3" id="linha-cards">
+          <article class="card">
+            <div class="media placeholder">Espaço reservado para foto real</div>
+            <h3>Blusas e tecidos</h3>
+            <p>Peças leves para o dia, com a arte da marca ou a sua dedicatória.</p>
+            <p class="price">Valor sob consulta</p>
+            <div class="card__actions">
+              <button class="btn btn--sm js-add" type="button" data-id="blusa-pronto" data-name="Blusas e tecidos" data-type="pronto">Comprar pronto</button>
+              <button class="btn btn--ghost btn--sm js-add" type="button" data-id="blusa-perso" data-name="Blusas e tecidos" data-type="personalizar">Personalizar</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="media" data-photo>
+              <img src="assets/caneca.png" alt="Caneca personalizada Martin e Mia" width="800" height="800" loading="lazy" decoding="async" hidden />
+              <div class="placeholder">Espaço reservado para foto real</div>
+            </div>
+            <h3>Canecas</h3>
+            <p>Cerâmica para o café da manhã, com acabamento delicado.</p>
+            <p class="price">Valor sob consulta</p>
+            <div class="card__actions">
+              <button class="btn btn--sm js-add" type="button" data-id="caneca-pronto" data-name="Canecas" data-type="pronto">Comprar pronto</button>
+              <button class="btn btn--ghost btn--sm js-add" type="button" data-id="caneca-perso" data-name="Canecas" data-type="personalizar">Personalizar</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="media placeholder">Espaço reservado para foto real</div>
+            <h3>Xícaras</h3>
+            <p>Formato menor, para o chá ou o café com calma.</p>
+            <p class="price">Valor sob consulta</p>
+            <div class="card__actions">
+              <button class="btn btn--sm js-add" type="button" data-id="xicara-pronto" data-name="Xícaras" data-type="pronto">Comprar pronto</button>
+              <button class="btn btn--ghost btn--sm js-add" type="button" data-id="xicara-perso" data-name="Xícaras" data-type="personalizar">Personalizar</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="media placeholder">Espaço reservado para foto real</div>
+            <h3>Garrafinhas e copos</h3>
+            <p>Para acompanhar o ritmo do dia, no passeio ou no treino leve.</p>
+            <p class="price">Valor sob consulta</p>
+            <div class="card__actions">
+              <button class="btn btn--sm js-add" type="button" data-id="garrafa-pronto" data-name="Garrafinhas e copos" data-type="pronto">Comprar pronto</button>
+              <button class="btn btn--ghost btn--sm js-add" type="button" data-id="garrafa-perso" data-name="Garrafinhas e copos" data-type="personalizar">Personalizar</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="media placeholder">Espaço reservado para foto real</div>
+            <h3>Pisos e cerâmica</h3>
+            <p>Peças planas para deixar o afeto também no ambiente.</p>
+            <p class="price">Valor sob consulta</p>
+            <div class="card__actions">
+              <button class="btn btn--sm js-add" type="button" data-id="piso-pronto" data-name="Pisos e cerâmica" data-type="pronto">Comprar pronto</button>
+              <button class="btn btn--ghost btn--sm js-add" type="button" data-id="piso-perso" data-name="Pisos e cerâmica" data-type="personalizar">Personalizar</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="media placeholder">Espaço reservado para foto real</div>
+            <h3>Bags customizadas</h3>
+            <p>A bag pode ser o presente, ou levar o presente.</p>
+            <p class="price">Valor sob consulta</p>
+            <div class="card__actions">
+              <button class="btn btn--sm js-add" type="button" data-id="bag-pronto" data-name="Bags customizadas" data-type="pronto">Comprar pronto</button>
+              <button class="btn btn--ghost btn--sm js-add" type="button" data-id="bag-perso" data-name="Bags customizadas" data-type="personalizar">Personalizar</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--linho" id="kits" aria-labelledby="kits-titulo">
+      <div class="wrap">
+        <p class="kicker">Kits</p>
+        <h2 id="kits-titulo">Presentes prontos</h2>
+        <p class="lede">Dois kits, com poucas peças e a mesma embalagem.</p>
+        <div class="grid grid--2">
+          <article class="card">
+            <div class="media placeholder">Espaço reservado para foto real</div>
+            <h3>Kit Pet</h3>
+            <p>Para o pet e para quem cuida dele.</p>
+            <ul class="kit-list">
+              <li>Bandana</li>
+              <li>Coleira com plaquinha</li>
+              <li>Potinho de cerâmica</li>
+            </ul>
+            <p>Na embalagem: caixa, papel seda, etiqueta redonda e cartão de patinhas.</p>
+            <p class="price">Valor sob consulta</p>
+            <div class="card__actions">
+              <button class="btn btn--sm js-add" type="button" data-id="kit-pet-pronto" data-name="Kit Pet" data-type="pronto">Comprar pronto</button>
+              <button class="btn btn--ghost btn--sm js-add" type="button" data-id="kit-pet-perso" data-name="Kit Pet" data-type="personalizar">Personalizar</button>
+            </div>
+          </article>
+          <article class="card">
+            <div class="media placeholder">Espaço reservado para foto real</div>
+            <h3>Kit Corrida</h3>
+            <p>Para um ritmo leve, sem pressa.</p>
+            <ul class="kit-list">
+              <li>Blusa</li>
+              <li>Garrafinha</li>
+              <li>Pouch</li>
+            </ul>
+            <p>Na embalagem: caixa, papel seda, etiqueta redonda e cartão de patinhas.</p>
+            <p class="price">Valor sob consulta</p>
+            <div class="card__actions">
+              <button class="btn btn--sm js-add" type="button" data-id="kit-corrida-pronto" data-name="Kit Corrida" data-type="pronto">Comprar pronto</button>
+              <button class="btn btn--ghost btn--sm js-add" type="button" data-id="kit-corrida-perso" data-name="Kit Corrida" data-type="personalizar">Personalizar</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="embalagem" aria-labelledby="embalagem-titulo">
+      <div class="wrap">
+        <p class="kicker">Embalagem</p>
+        <h2 id="embalagem-titulo">Chega como presente</h2>
+        <p class="lede">Papel, cordão e a etiqueta redonda fecham o gesto com calma.</p>
+        <div class="grid grid--2" style="margin-top:1.5rem">
+          <figure class="media" data-photo style="margin:0">
+            <img src="assets/embalagem-presente.png" alt="Presente embalado com papel, cordão e etiqueta redonda" width="900" height="900" loading="lazy" decoding="async" hidden />
+            <div class="placeholder">Espaço reservado para foto real</div>
+          </figure>
+          <figure class="media" data-photo style="margin:0">
+            <img src="assets/embalagem-sacolas.png" alt="Sacolas kraft prontas para presentear" width="900" height="900" loading="lazy" decoding="async" hidden />
+            <div class="placeholder">Espaço reservado para foto real</div>
+          </figure>
+        </div>
+        <ul class="pack-list">
+          <li>Etiqueta redonda de 5, 6 e 8 cm.</li>
+          <li>Cartão quadrado 10 por 10 cm, com duas patinhas e a frase: Que esse carinho encontre um lugar especial no seu dia.</li>
+          <li>Tag de agradecimento em papel de 250 a 300 g, com cordão de juta. Obrigada por fazer parte da nossa história!</li>
+          <li>Papel seda com folhas sálvia e corações, em densidade baixa.</li>
+          <li>Sacola kraft.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--linho" id="como-pedir" aria-labelledby="pedir-titulo">
+      <div class="wrap">
+        <p class="kicker">Como pedir</p>
+        <h2 id="pedir-titulo">Quatro passos, sem pressa</h2>
+        <ol class="steps">
+          <li class="step"><strong>1. Escolher</strong> o item ou o kit, pronto ou para personalizar.</li>
+          <li class="step"><strong>2. Enviar o pedido</strong> pela seção Pedido.</li>
+          <li class="step"><strong>3. Alinhar na conversa</strong> personalização, valor, prazo e pagamento.</li>
+          <li class="step"><strong>4. Produção e envio</strong>, depois que tudo estiver combinado.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="personalizacao" aria-labelledby="perso-titulo">
+      <div class="wrap">
+        <p class="kicker">Personalização</p>
+        <h2 id="perso-titulo">O detalhe que torna a peça sua</h2>
+        <p class="lede">Nome do pet, inicial, frase curta ou dedicatória. O limite de caracteres e o acréscimo de prazo são confirmados na conversa.</p>
+      </div>
+    </section>
+
+    <section class="section section--linho" id="faq" aria-labelledby="faq-titulo">
+      <div class="wrap">
+        <p class="kicker">Perguntas</p>
+        <h2 id="faq-titulo">Antes de pedir</h2>
+        <div class="faq">
+          <div class="faq__item">
+            <button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-btn-1">Como funciona a personalização</button>
+            <div class="faq__panel" id="faq-1" hidden>Você escolhe o item e conta o que deseja: nome do pet, inicial, frase curta ou dedicatória. Limite de caracteres e prazo seguem na conversa.</div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-btn-2">Como se paga</button>
+            <div class="faq__panel" id="faq-2" hidden>O valor fica sob consulta. A forma de pagamento é combinada na conversa, depois do pedido.</div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-btn-3">Qual o prazo</button>
+            <div class="faq__panel" id="faq-3" hidden>O prazo depende da peça e da personalização. Ele é confirmado na conversa, antes da produção.</div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-btn-4">O que vem na embalagem</button>
+            <div class="faq__panel" id="faq-4" hidden>Conforme o item: sacola kraft ou caixa, papel seda, etiqueta redonda, tag de agradecimento e o cartão com patinhas.</div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-btn-5">Preciso de conta para comprar</button>
+            <div class="faq__panel" id="faq-5" hidden>Não. Basta montar a seleção, enviar o pedido e seguir a conversa.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="instagram" aria-labelledby="insta-titulo">
+      <div class="wrap">
+        <p class="kicker">Instagram</p>
+        <h2 id="insta-titulo">EM BREVE NO INSTAGRAM</h2>
+        <p class="lede">Estamos preparando cada detalhe com calma. Em breve, você encontra a Martin &amp; Mia por lá.</p>
+        <form class="mail-form" id="mail-form" novalidate>
+          <div class="field">
+            <label for="mail">Seu e-mail</label>
+            <input id="mail" name="mail" type="email" autocomplete="email" inputmode="email" />
+          </div>
+          <button class="btn" type="submit">Quero ser avisada</button>
+          <p class="hint" id="mail-hint" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section--linho" id="pedido" aria-labelledby="pedido-titulo">
+      <div class="wrap">
+        <p class="kicker">Pedido</p>
+        <h2 id="pedido-titulo">Sua seleção</h2>
+        <p class="lede">Itens prontos e personalização podem ir no mesmo pedido. Nada é cobrado nesta página.</p>
+
+        <div class="order">
+          <div class="panel">
+            <ul class="order__list" id="order-list" aria-live="polite"></ul>
+            <p id="order-empty">Nenhum item ainda. Use Comprar pronto ou Personalizar.</p>
+          </div>
+
+          <form class="panel" id="order-form" novalidate>
+            <fieldset>
+              <legend>Tipo de pedido</legend>
+              <label class="choice"><input type="radio" name="tipo" value="prontos" checked /> Itens prontos</label>
+              <label class="choice"><input type="radio" name="tipo" value="personalizacao" /> Personalização</label>
+              <label class="choice"><input type="radio" name="tipo" value="ambos" /> Os dois</label>
+            </fieldset>
+
+            <div class="field">
+              <label for="nome">Nome</label>
+              <input id="nome" name="nome" type="text" autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="whatsapp">WhatsApp</label>
+              <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" />
+            </div>
+            <div class="field">
+              <label for="detalhes">Detalhes</label>
+              <textarea id="detalhes" name="detalhes" rows="4"></textarea>
+            </div>
+
+            <label class="consent">
+              <input id="consentimento" type="checkbox" />
+              <span>Autorizo o contato da Martin &amp; Mia para confirmar valores, prazo, personalização e forma de pagamento.</span>
+            </label>
+            <p class="lede" style="font-size:0.88rem">Seus dados ficam só neste pedido, para combinarmos valor, prazo e entrega na conversa. Nada é enviado a outro serviço por esta página.</p>
+
+            <button class="btn" type="submit" style="margin-top:0.9rem">Enviar pedido pelo WhatsApp</button>
+            <p class="hint" id="order-hint" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer__grid">
+      <div>
+        <p class="footer__brand">Martin &amp; Mia</p>
+        <p class="afeto">feito com afeto</p>
+        <p class="soon">E-mail: em breve</p>
+        <p class="soon">Instagram: em breve</p>
+      </div>
+      <div>
+        <nav aria-label="Rodapé">
+          <a href="#inicio">Início</a>
+          <a href="#linha">A linha</a>
+          <a href="#kits">Kits</a>
+          <a href="#embalagem">Embalagem</a>
+          <a href="#origem">Nossa origem</a>
+          <a href="#como-pedir">Como pedir</a>
+          <a href="#pedido">Pedido</a>
+        </nav>
+        <p style="margin:1rem 0 0">Obrigada por fazer parte da nossa história!</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Preencher quando existirem. O site funciona com estes valores vazios.
+    const PRECOS = {};
+    const WHATSAPP_NUMERO = "";
+    const EMAIL_CONTATO = "";
+
+    const cart = new Map();
+    const listEl = document.getElementById("order-list");
+    const emptyEl = document.getElementById("order-empty");
+    const hintEl = document.getElementById("order-hint");
+
+    function showMissingPhotos() {
+      document.querySelectorAll("[data-photo]").forEach((box) => {
+        const img = box.querySelector("img");
+        const ph = box.querySelector(".placeholder");
+        if (!img || !ph) return;
+        const fail = () => {
+          img.hidden = true;
+          ph.hidden = false;
+        };
+        const ok = () => {
+          if (img.naturalWidth > 0) {
+            img.hidden = false;
+            ph.hidden = true;
+          } else {
+            fail();
+          }
+        };
+        img.addEventListener("error", fail);
+        img.addEventListener("load", ok);
+        if (img.complete) ok();
+      });
+    }
+
+    function renderCart() {
+      listEl.innerHTML = "";
+      const items = [...cart.values()];
+      emptyEl.hidden = items.length > 0;
+      items.forEach((item) => {
+        const li = document.createElement("li");
+        li.className = "order__item";
+        const label = item.type === "personalizar" ? "Personalizar" : "Pronto";
+        li.innerHTML = `<span>${item.name}<span class="badge">${label}</span></span>`;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "remove";
+        btn.dataset.id = item.id;
+        btn.textContent = "Remover";
+        li.appendChild(btn);
+        listEl.appendChild(li);
+      });
+      document.querySelectorAll(".js-add").forEach((btn) => {
+        btn.classList.toggle("is-added", cart.has(btn.dataset.id));
+      });
+    }
+
+    document.querySelectorAll(".js-add").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        cart.set(btn.dataset.id, {
+          id: btn.dataset.id,
+          name: btn.dataset.name,
+          type: btn.dataset.type,
+        });
+        renderCart();
+      });
+    });
+
+    listEl.addEventListener("click", (event) => {
+      const btn = event.target.closest(".remove");
+      if (!btn) return;
+      cart.delete(btn.dataset.id);
+      renderCart();
+    });
+
+    function tipoLabel(value) {
+      if (value === "personalizacao") return "Personalização";
+      if (value === "ambos") return "Os dois";
+      return "Itens prontos";
+    }
+
+    function buildMessage() {
+      const tipo = document.querySelector('input[name="tipo"]:checked')?.value || "prontos";
+      const nome = document.getElementById("nome").value.trim();
+      const whatsapp = document.getElementById("whatsapp").value.trim();
+      const detalhes = document.getElementById("detalhes").value.trim();
+      const lines = [
+        "Pedido Martin & Mia",
+        "feito com afeto",
+        "",
+        "Tipo de pedido: " + tipoLabel(tipo),
+        "Nome: " + nome,
+        "WhatsApp: " + whatsapp,
+        "",
+        "Itens:",
+      ];
+      cart.forEach((item) => {
+        const label = item.type === "personalizar" ? "Personalizar" : "Comprar pronto";
+        const preco = PRECOS[item.id] ? " | " + PRECOS[item.id] : " | Valor sob consulta";
+        lines.push("- " + item.name + " (" + label + ")" + preco);
+      });
+      lines.push("");
+      lines.push("Detalhes:");
+      lines.push(detalhes || "Sem detalhes adicionais.");
+      if (EMAIL_CONTATO) {
+        lines.push("");
+        lines.push("Contato: " + EMAIL_CONTATO);
+      }
+      return lines.join("\n");
+    }
+
+    document.getElementById("order-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      hintEl.textContent = "";
+
+      if (!document.getElementById("consentimento").checked) {
+        hintEl.textContent = "Marque a autorização de contato antes de enviar.";
+        document.getElementById("consentimento").focus();
+        return;
+      }
+      if (cart.size === 0) {
+        hintEl.textContent = "Escolha ao menos um item ou kit.";
+        return;
+      }
+      const nome = document.getElementById("nome").value.trim();
+      const whatsapp = document.getElementById("whatsapp").value.trim();
+      if (!nome || !whatsapp) {
+        hintEl.textContent = "Preencha nome e WhatsApp para montar o pedido.";
+        return;
+      }
+
+      const message = buildMessage();
+      const numero = String(WHATSAPP_NUMERO || "").replace(/\D/g, "");
+
+      if (numero) {
+        const url = "https://wa.me/" + numero + "?text=" + encodeURIComponent(message);
+        window.open(url, "_blank", "noopener");
+        hintEl.textContent = "Abrimos o WhatsApp com o pedido.";
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(message);
+        hintEl.textContent = "A mensagem foi montada e copiada. Cole na conversa para enviar o pedido.";
+      } catch (err) {
+        hintEl.textContent = "A mensagem foi montada, mas não foi possível copiar. Selecione e copie o texto abaixo.";
+        const area = document.createElement("textarea");
+        area.value = message;
+        area.setAttribute("readonly", "");
+        area.rows = 8;
+        hintEl.after(area);
+        area.focus();
+        area.select();
+      }
+    });
+
+    document.getElementById("mail-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const input = document.getElementById("mail");
+      const hint = document.getElementById("mail-hint");
+      const value = input.value.trim();
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      if (!ok) {
+        hint.textContent = "Confira o formato do e-mail.";
+        input.focus();
+        return;
+      }
+      hint.textContent = "Obrigada. Guardamos o seu interesse por aqui, com calma.";
+      input.value = "";
+    });
+
+    const menuBtn = document.getElementById("menu-btn");
+    const menu = document.getElementById("menu");
+
+    function setMenu(open) {
+      menu.classList.toggle("is-open", open);
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    menuBtn.addEventListener("click", () => {
+      setMenu(!menu.classList.contains("is-open"));
+    });
+
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMenu(false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.classList.contains("is-open")) {
+        setMenu(false);
+        menuBtn.focus();
+      }
+    });
+
+    document.querySelectorAll(".faq__btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const open = btn.getAttribute("aria-expanded") === "true";
+        document.querySelectorAll(".faq__btn").forEach((other) => {
+          other.setAttribute("aria-expanded", "false");
+          const panel = document.getElementById(other.getAttribute("aria-controls"));
+          if (panel) panel.hidden = true;
+        });
+        if (!open) {
+          btn.setAttribute("aria-expanded", "true");
+          const panel = document.getElementById(btn.getAttribute("aria-controls"));
+          if (panel) panel.hidden = false;
+        }
+      });
+    });
+
+    showMissingPhotos();
+    renderCart();
+  </script>
+</body>
+</html>

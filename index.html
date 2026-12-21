@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Martin &amp; Mia, presentes personalizados</title>
+  <meta name="description" content="Presentes personalizados para quem deseja um gesto de afeto. Escolha uma peça pronta ou personalize e alinhe o pedido pelo WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Lora:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --linho: #E5DCCB;
+      --creme: #F5EFE6;
+      --espresso: #3B2F2A;
+      --salvia: #7F8E7A;
+      --muted: #5C4E47;
+      --max: 70rem;
+      --pad: clamp(1.15rem, 4vw, 2.25rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--espresso);
+      background: var(--creme);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.02rem;
+      line-height: 1.65;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    img[hidden], .placeholder[hidden] { display: none; }
+
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--espresso);
+      outline-offset: 3px;
+    }
+
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      background: var(--creme);
+      padding: 0.5rem 0.75rem;
+      z-index: 40;
+    }
+
+    .skip:focus { left: 1rem; top: 1rem; }
+
+    .trust {
+      background: var(--linho);
+      font-size: 0.8rem;
+      letter-spacing: 0.01em;
+    }
+
+    .trust__list {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+      padding: 0.55rem var(--pad);
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.25rem;
+      justify-content: center;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(245, 239, 230, 0.96);
+      border-bottom: 1px solid var(--linho);
+    }
+
+    .site-header__bar {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+      padding: 0.8rem var(--pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-family: Lora, serif;
+      font-weight: 600;
+      font-size: 1.25rem;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .site-header__actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .menu-btn {
+      display: none;
+      min-height: 2.6rem;
+      padding: 0.4rem 0.85rem;
+      border: 1px solid var(--espresso);
+      border-radius: 999px;
+      background: var(--creme);
+      color: var(--espresso);
+      font: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+    }
+
+    .nav a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav a:hover { border-bottom-color: var(--salvia); }
+
+    .wrap {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+    }
+
+    .section { padding: clamp(3.1rem, 7vw, 5.4rem) var(--pad); scroll-margin-top: 5.5rem; }
+
+    .section--linho { background: var(--linho); }
+
+    .kicker {
+      margin: 0 0 0.45rem;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--salvia);
+    }
+
+    h1, h2, h3 { font-family: Lora, serif; font-weight: 600; letter-spacing: -0.02em; }
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.7rem, 3.4vw, 2.35rem);
+      line-height: 1.18;
+      max-width: 20ch;
+    }
+
+    .lede { margin: 0; max-width: 40rem; color: var(--muted); }
+
+    .hero {
+      padding: clamp(1.6rem, 4vw, 3.2rem) var(--pad) clamp(2.2rem, 5vw, 3.6rem);
+      background:
+        radial-gradient(circle at top right, rgba(127, 142, 122, 0.16), transparent 34%),
+        var(--creme);
+    }
+
+    .hero__grid {
+      display: grid;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.85rem;
+      font-size: clamp(2rem, 4.6vw, 3.35rem);
+      line-height: 1.08;
+      max-width: 14ch;
+    }
+
+    .hero__sub {
+      margin: 0;
+      max-width: 36rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero__note {
+      margin: 0.9rem 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .hero__media {
+      margin: 0;
+      background: var(--linho);
+      border-radius: 22px;
+      overflow: hidden;
+    }
+
+    .hero__media img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: center 42%;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.25rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.85rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid var(--espresso);
+      background: var(--espresso);
+      color: var(--creme);
+      text-decoration: none;
+      font: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn--ghost {
+      background: transparent;
+      color: var(--espresso);
+    }
+
+    .btn--sm {
+      min-height: 2.55rem;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.86rem;
+    }
+
+    .btn.is-added {
+      background: var(--salvia);
+      border-color: var(--salvia);
+      color: var(--creme);
+    }
+
+    .audience {
+      display: grid;
+      gap: 0.8rem;
+      margin: 1.4rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .audience li,
+    .diff,
+    .assure {
+      background: var(--creme);
+      border: 1px solid rgba(59, 47, 42, 0.08);
+      border-radius: 16px;
+      padding: 1rem 1.05rem;
+    }
+
+    .section--linho .audience li,
+    .section--linho .diff,
+    .section--linho .assure { background: var(--creme); }
+
+    .audience strong,
+    .diff strong,
+    .assure strong {
+      display: block;
+      font-family: Lora, serif;
+      margin-bottom: 0.25rem;
+    }
+
+    .audience p,
+    .diff p,
+    .assure p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    .diffs, .assures {
+      display: grid;
+      gap: 0.8rem;
+      margin: 1.4rem 0 0;
+    }
+
+    .media {
+      position: relative;
+      min-height: 12rem;
+    }
+
+    .media img { width: 100%; height: auto; }
+
+    #linha .card .media {
+      background: var(--linho);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    #linha .card .media img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: var(--linho);
+    }
+
+    .line-carousel { margin: 1.5rem 0 0; }
+
+    .line-carousel__stage {
+      display: grid;
+      place-items: center;
+      min-height: 14rem;
+      padding: 0.65rem;
+      background: var(--linho);
+      border-radius: 16px;
+    }
+
+    .line-carousel__stage img {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: min(68vh, 34rem);
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .line-carousel__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 0.8rem;
+    }
+
+    .line-carousel__status,
+    .line-carousel__caption {
+      margin: 0;
+      text-align: center;
+    }
+
+    .line-carousel__caption {
+      margin-top: 0.4rem;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      color: var(--salvia);
+    }
+
+    .placeholder {
+      display: grid;
+      place-items: center;
+      min-height: 12rem;
+      padding: 1.25rem;
+      border: 1px dashed var(--linho);
+      border-radius: 12px;
+      background: var(--linho);
+      color: var(--espresso);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.6rem;
+    }
+
+    .card {
+      background: var(--creme);
+      border: 1px solid rgba(59, 47, 42, 0.08);
+      border-radius: 16px;
+      padding: 0.85rem;
+      display: grid;
+      gap: 0.55rem;
+      align-content: start;
+    }
+
+    .card h3 { margin: 0.15rem 0 0; font-size: 1.18rem; }
+
+    .card p { margin: 0; font-size: 0.95rem; color: var(--muted); }
+
+    .card__tag {
+      margin: 0;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--salvia);
+      font-weight: 600;
+    }
+
+    .price {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      color: var(--espresso);
+    }
+
+    .card__actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.2rem; }
+
+    .card__note {
+      margin: 0.15rem 0 0;
+      font-size: 0.88rem;
+      color: var(--salvia);
+    }
+
+    .card__note[hidden] { display: none; }
+
+    .pick-bar {
+      position: fixed;
+      z-index: 30;
+      left: 0.75rem;
+      right: 0.75rem;
+      bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 14px;
+      background: var(--espresso);
+      color: var(--creme);
+      box-shadow: 0 10px 28px rgba(59, 47, 42, 0.18);
+    }
+
+    .pick-bar[hidden] { display: none; }
+
+    .pick-bar p { margin: 0; font-size: 0.9rem; }
+
+    .pick-bar .btn {
+      flex: 0 0 auto;
+      background: var(--creme);
+      color: var(--espresso);
+      border-color: var(--creme);
+    }
+
+    body.has-pick { padding-bottom: 5.6rem; }
+
+    .steps {
+      margin: 1.4rem 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+      counter-reset: passo;
+    }
+
+    .step {
+      border: 1px solid rgba(59, 47, 42, 0.08);
+      border-radius: 16px;
+      padding: 1rem 1rem 1rem 3.4rem;
+      background: var(--creme);
+      position: relative;
+      counter-increment: passo;
+    }
+
+    .step::before {
+      content: counter(passo);
+      position: absolute;
+      left: 0.9rem;
+      top: 1rem;
+      width: 1.8rem;
+      height: 1.8rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--espresso);
+      color: var(--creme);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .step strong { display: block; font-family: Lora, serif; margin-bottom: 0.2rem; }
+
+    .step span { color: var(--muted); font-size: 0.95rem; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.15rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .chips li {
+      border: 1px solid var(--linho);
+      background: var(--creme);
+      border-radius: 999px;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.9rem;
+    }
+
+    .section--linho .chips li { background: var(--creme); }
+
+    .proof {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.4rem;
+    }
+
+    .proof figure {
+      margin: 0;
+      background: var(--linho);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .proof img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .proof figcaption {
+      padding: 0.7rem 0.85rem 0.85rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      background: var(--creme);
+    }
+
+    .origin {
+      display: grid;
+      gap: 1.2rem;
+      margin-top: 1.6rem;
+      align-items: center;
+    }
+
+    .origin__art {
+      margin: 0;
+      background: var(--creme);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .origin__art img {
+      width: 100%;
+      height: auto;
+      mix-blend-mode: multiply;
+    }
+
+    .origin h3 { margin: 0 0 0.6rem; font-size: 1.35rem; }
+
+    .origin p { margin: 0; max-width: 40rem; color: var(--muted); }
+
+    .origin p + p { margin-top: 0.75rem; }
+
+    .origin__marks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0;
+      margin: 1rem 0 0;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--salvia);
+    }
+
+    .origin__marks span + span::before {
+      content: "|";
+      margin: 0 0.75rem;
+      color: var(--espresso);
+      font-style: normal;
+      opacity: 0.4;
+    }
+
+    .faq { margin: 1.2rem 0 0; }
+
+    .faq__item { border-bottom: 1px solid rgba(59, 47, 42, 0.12); }
+
+    .faq__btn {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: 0;
+      color: inherit;
+      font: inherit;
+      font-family: Lora, serif;
+      padding: 1rem 1.6rem 1rem 0;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .faq__btn::after {
+      content: "+";
+      position: absolute;
+      right: 0;
+      top: 0.9rem;
+      color: var(--salvia);
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    .faq__btn[aria-expanded="true"]::after { content: "–"; }
+
+    .faq__panel { padding: 0 0 1rem; color: var(--muted); }
+
+    .faq__panel[hidden] { display: none; }
+
+    label, legend { font-weight: 600; font-size: 0.92rem; }
+
+    input, textarea, select {
+      font: inherit;
+      color: var(--espresso);
+      background: var(--creme);
+      border: 1px solid var(--linho);
+      border-radius: 10px;
+      padding: 0.75rem 0.8rem;
+      width: 100%;
+    }
+
+    .field { display: grid; gap: 0.3rem; margin-bottom: 0.85rem; }
+
+    .order {
+      display: grid;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid rgba(59, 47, 42, 0.08);
+      border-radius: 16px;
+      padding: 1rem;
+      background: var(--creme);
+    }
+
+    .order__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.65rem; }
+
+    .order__item {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      align-items: center;
+      border-bottom: 1px solid var(--linho);
+      padding-bottom: 0.55rem;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-left: 0.35rem;
+      font-size: 0.75rem;
+      color: var(--salvia);
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+    }
+
+    .remove {
+      background: none;
+      border: 0;
+      color: var(--espresso);
+      font: inherit;
+      font-size: 0.85rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .choice, .consent {
+      display: flex;
+      gap: 0.55rem;
+      align-items: flex-start;
+      font-weight: 400;
+      margin-bottom: 0.45rem;
+    }
+
+    .choice input, .consent input { width: auto; margin-top: 0.25rem; }
+
+    fieldset { border: 0; margin: 0 0 0.9rem; padding: 0; }
+
+    .hint { min-height: 1.4rem; margin: 0.7rem 0 0; font-size: 0.92rem; }
+
+    .mail-form { margin-top: 1.25rem; max-width: 28rem; display: grid; gap: 0.55rem; }
+
+    footer {
+      padding: 2rem var(--pad) 2.4rem;
+      background: var(--linho);
+    }
+
+    .footer__grid { width: min(100%, var(--max)); margin: 0 auto; display: grid; gap: 1rem; }
+
+    .footer__brand { font-family: Lora, serif; font-size: 1.3rem; margin: 0; }
+
+    .afeto {
+      margin: 0.2rem 0 0;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      color: var(--salvia);
+    }
+
+    .footer nav { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; }
+
+    .footer a { text-decoration: none; font-size: 0.9rem; }
+
+    .soon { margin: 0; font-size: 0.92rem; }
+
+    .aside-offer__panel {
+      margin: 0 0 0.4rem;
+      padding: clamp(1.35rem, 3.4vw, 2.1rem);
+      border: 1px solid var(--espresso);
+      border-left: 6px solid var(--salvia);
+      border-radius: 18px;
+      background: var(--linho);
+      box-shadow: 0 14px 32px rgba(59, 47, 42, 0.08);
+      scroll-margin-top: 5.5rem;
+    }
+
+    .aside-offer__panel h2 {
+      font-size: clamp(1.65rem, 3vw, 2.15rem);
+      max-width: 16ch;
+    }
+
+    .aside-offer__panel .lede {
+      font-size: 1.02rem;
+      color: var(--espresso);
+    }
+
+    .aside-offer__panel .actions { margin-top: 1.15rem; }
+
+    @media (min-width: 840px) {
+      .hero__grid { grid-template-columns: 1.02fr 0.98fr; gap: 2.4rem; }
+      .audience { grid-template-columns: repeat(3, 1fr); }
+      .steps { grid-template-columns: repeat(4, 1fr); }
+      .diffs, .assures { grid-template-columns: repeat(2, 1fr); }
+      .proof { grid-template-columns: 1fr 1fr; }
+      .origin { grid-template-columns: 0.8fr 1.2fr; }
+      .order, .footer__grid { grid-template-columns: 1.05fr 0.95fr; }
+      .grid--3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 839px) {
+      .trust__list {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 0.65rem;
+      }
+      .trust__list li { white-space: nowrap; }
+      .menu-btn { display: inline-flex; }
+      .nav {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        background: var(--creme);
+        border-bottom: 1px solid var(--linho);
+        padding: 0.75rem var(--pad) 1rem;
+        flex-direction: column;
+      }
+      .nav.is-open { display: flex; }
+      .site-header__bar { position: relative; }
+      .header-cta { display: none; }
+      .hero h1 { max-width: none; }
+      .actions .btn { flex: 1 1 100%; }
+      .card__actions .btn { flex: 1 1 8.4rem; min-height: 2.75rem; }
+      .line-carousel__bar .btn { min-height: 2.75rem; }
+      .aside-offer__panel .btn { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#inicio">Ir ao conteúdo</a>
+
+  <div class="trust">
+    <ul class="trust__list">
+      <li>Peças prontas e personalizadas</li>
+      <li>Embalagem para presentear</li>
+      <li>Valor combinado na conversa</li>
+      <li>Pedido alinhado pelo WhatsApp</li>
+    </ul>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header__bar">
+      <a class="brand" href="#inicio">Martin &amp; Mia</a>
+      <nav class="nav" id="menu" aria-label="Seções">
+        <a href="#linha">Peças</a>
+        <a href="#como-pedir">Como pedir</a>
+        <a href="#confianca">Cuidado</a>
+      </nav>
+      <div class="site-header__actions">
+        <a class="btn btn--sm header-cta js-wa" href="https://wa.me/5521984026141" data-message="Olá, Martin &amp; Mia. Quero alinhar um pedido.">Pedir pelo WhatsApp</a>
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="inicio-titulo">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="kicker">Presentes personalizados</p>
+          <h1 id="inicio-titulo">Presentes personalizados para quem deseja um gesto de afeto.</h1>
+          <p class="hero__sub">Peças afetivas para presentear, guardar memórias e tornar o cotidiano mais especial. Escolha uma opção pronta ou personalize do seu jeito.</p>
+          <div class="actions">
+            <a class="btn" href="#linha">Ver as peças</a>
+            <a class="btn btn--ghost js-wa" href="https://wa.me/5521984026141" data-message="Olá, Martin &amp; Mia. Quero alinhar um pedido.">Pedir pelo WhatsApp</a>
+          </div>
+          <p class="hero__note">O valor, o prazo e os detalhes são alinhados na conversa. Nada é cobrado nesta página.</p>
+        </div>
+        <figure class="hero__media">
+          <img src="assets/capa-embalagem.jpg" alt="Sacolas kraft e presente embalado da Martin e Mia, com a etiqueta redonda" width="1254" height="1254" loading="eager" fetchpriority="high" decoding="async" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--linho" id="para-quem" aria-labelledby="para-quem-titulo">
+      <div class="wrap">
+        <p class="kicker">Para quem é</p>
+        <h2 id="para-quem-titulo">Feito para quem quer presentear com carinho</h2>
+        <p class="lede">A Martin &amp; Mia cria peças para quem busca um presente com nome, memória e afeto, sem perder a leveza do dia a dia.</p>
+        <ul class="audience">
+          <li>
+            <strong>Para presentear</strong>
+            <p>Um mimo com embalagem pensada para chegar como presente.</p>
+          </li>
+          <li>
+            <strong>Para o cotidiano</strong>
+            <p>Canecas, xícaras, tecidos, garrafas, pisos e bags para acompanhar a rotina.</p>
+          </li>
+          <li>
+            <strong>Para guardar a memória</strong>
+            <p>Nome, inicial ou uma frase curta transformam a peça em lembrança.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="linha" aria-labelledby="linha-titulo">
+      <div class="wrap">
+        <p class="kicker">As peças</p>
+        <h2 id="linha-titulo">Escolha a versão pronta ou personalize</h2>
+        <p class="lede">Cada peça pode seguir com a arte da marca ou receber o seu detalhe. O valor é combinado na conversa.</p>
+
+        <div class="line-carousel" id="linha-galeria">
+          <div class="line-carousel__stage">
+            <img id="linha-galeria-img" src="assets/linha-caneca-piso.jpg" alt="Caneca e piso cerâmico da linha Martin e Mia" width="1706" height="640" decoding="async" />
+          </div>
+          <div class="line-carousel__bar">
+            <button class="btn btn--ghost btn--sm" type="button" id="linha-prev">Anterior</button>
+            <p class="line-carousel__status" id="linha-status" aria-live="polite">1 de 7</p>
+            <button class="btn btn--sm" type="button" id="linha-next">Próxima</button>
+          </div>
+          <p class="line-carousel__caption" id="linha-caption">Caneca e piso cerâmico</p>
+        </div>
+
+        <div class="grid grid--3" id="linha-cards">
+          <article class="card">
+            <div class="media">
+              <img src="assets/blusa.jpg" alt="Blusa personalizada Martin e Mia na sacola kraft" width="1152" height="864" loading="lazy" decoding="async" />
+            </div>
+            <p class="card__tag">Pronta ou personalizada</p>
+            <h3>Blusas e tecidos</h3>
+            <p>Peças leves para o dia, com a arte da marca ou uma dedicatória sua.</p>
+            <p class="price">Valor combinado na conversa</p>
+            <div class="card__actions">
+              <a class="btn btn--sm js-wa" href="https://wa.me/5521984026141" data-name="Blusas e tecidos" data-type="pronto">Versão pronta</a>
+              <a class="btn btn--ghost btn--sm js-wa" href="https://wa.me/5521984026141" data-name="Blusas e tecidos" data-type="personalizar">Personalizar</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="media">
+              <img src="assets/caneca.jpg" alt="Caneca personalizada Martin e Mia na caixa kraft" width="1152" height="864" loading="lazy" decoding="async" />
+            </div>
+            <p class="card__tag">Pronta ou personalizada</p>
+            <h3>Canecas</h3>
+            <p>Cerâmica para o café da manhã, com acabamento delicado e espaço para o seu detalhe.</p>
+            <p class="price">Valor combinado na conversa</p>
+            <div class="card__actions">
+              <a class="btn btn--sm js-wa" href="https://wa.me/5521984026141" data-name="Canecas" data-type="pronto">Versão pronta</a>
+              <a class="btn btn--ghost btn--sm js-wa" href="https://wa.me/5521984026141" data-name="Canecas" data-type="personalizar">Personalizar</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="media">
+              <img src="assets/xicara.jpg" alt="Xícara Martin e Mia na caixa kraft, com papel seda e cartão de patinhas" width="1024" height="1024" loading="lazy" decoding="async" />
+            </div>
+            <p class="card__tag">Pronta ou personalizada</p>
+            <h3>Xícaras</h3>
+            <p>Formato menor, para o chá ou o café com calma, e fácil de presentear.</p>
+            <p class="price">Valor combinado na conversa</p>
+            <div class="card__actions">
+              <a class="btn btn--sm js-wa" href="https://wa.me/5521984026141" data-name="Xícaras" data-type="pronto">Versão pronta</a>
+              <a class="btn btn--ghost btn--sm js-wa" href="https://wa.me/5521984026141" data-name="Xícaras" data-type="personalizar">Personalizar</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="media">
+              <img src="assets/garrafinha.jpg" alt="Garrafinha personalizada Martin e Mia" width="864" height="1152" loading="lazy" decoding="async" />
+            </div>
+            <p class="card__tag">Pronta ou personalizada</p>
+            <h3>Garrafinhas e copos</h3>
+            <p>Para o passeio, o treino leve ou o ritmo do dia, com a marca ou o seu recado.</p>
+            <p class="price">Valor combinado na conversa</p>
+            <div class="card__actions">
+              <a class="btn btn--sm js-wa" href="https://wa.me/5521984026141" data-name="Garrafinhas e copos" data-type="pronto">Versão pronta</a>
+              <a class="btn btn--ghost btn--sm js-wa" href="https://wa.me/5521984026141" data-name="Garrafinhas e copos" data-type="personalizar">Personalizar</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="media">
+              <img src="assets/piso.jpg" alt="Piso cerâmico personalizado Martin e Mia" width="1152" height="864" loading="lazy" decoding="async" />
+            </div>
+            <p class="card__tag">Pronta ou personalizada</p>
+            <h3>Pisos e cerâmica</h3>
+            <p>Peças planas para levar o afeto também ao ambiente da casa.</p>
+            <p class="price">Valor combinado na conversa</p>
+            <div class="card__actions">
+              <a class="btn btn--sm js-wa" href="https://wa.me/5521984026141" data-name="Pisos e cerâmica" data-type="pronto">Versão pronta</a>
+              <a class="btn btn--ghost btn--sm js-wa" href="https://wa.me/5521984026141" data-name="Pisos e cerâmica" data-type="personalizar">Personalizar</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="media">
+              <img src="assets/bag.jpg" alt="Bag customizada Martin e Mia" width="1152" height="864" loading="lazy" decoding="async" />
+            </div>
+            <p class="card__tag">Pronta ou personalizada</p>
+            <h3>Bags customizadas</h3>
+            <p>A bag pode ser o presente, ou levar o presente até quem você quer presentear.</p>
+            <p class="price">Valor combinado na conversa</p>
+            <div class="card__actions">
+              <a class="btn btn--sm js-wa" href="https://wa.me/5521984026141" data-name="Bags customizadas" data-type="pronto">Versão pronta</a>
+              <a class="btn btn--ghost btn--sm js-wa" href="https://wa.me/5521984026141" data-name="Bags customizadas" data-type="personalizar">Personalizar</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--linho" id="como-pedir" aria-labelledby="pedir-titulo">
+      <div class="wrap">
+        <p class="kicker">Como pedir</p>
+        <h2 id="pedir-titulo">Do carinho à conversa, em quatro passos</h2>
+        <p class="lede">Você escolhe com calma. A gente confirma cada detalhe antes de produzir.</p>
+        <ol class="steps">
+          <li class="step"><strong>Escolher</strong><span>Marque a versão pronta ou a personalização de cada peça.</span></li>
+          <li class="step"><strong>Chamar no WhatsApp</strong><span>Conte a peça escolhida e o que deseja.</span></li>
+          <li class="step"><strong>Alinhar na conversa</strong><span>Personalização, valor, prazo e pagamento ficam combinados no WhatsApp.</span></li>
+          <li class="step"><strong>Produzir e enviar</strong><span>A peça segue só depois que tudo estiver claro para você.</span></li>
+        </ol>
+        <div class="actions">
+          <a class="btn" href="#linha">Começar pelas peças</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="diferenciais" aria-labelledby="diferenciais-titulo">
+      <div class="wrap">
+        <p class="kicker">Por que Martin e Mia</p>
+        <h2 id="diferenciais-titulo">Afeto com clareza, do pedido à entrega</h2>
+        <div class="diffs">
+          <article class="diff">
+            <strong>Pronta ou do seu jeito</strong>
+            <p>Você pode levar a peça como está ou pedir um detalhe pessoal.</p>
+          </article>
+          <article class="diff">
+            <strong>Para quem quiser</strong>
+            <p>As peças acompanham quem recebe o presente e a rotina de quem oferece.</p>
+          </article>
+          <article class="diff">
+            <strong>Chega como presente</strong>
+            <p>Sacola, caixa, papel, etiqueta e cartão fazem parte do carinho.</p>
+          </article>
+          <article class="diff">
+            <strong>Nada é cobrado aqui</strong>
+            <p>Valor e prazo são confirmados na conversa, antes da produção.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--linho" id="confianca" aria-labelledby="confianca-titulo">
+      <div class="wrap">
+        <p class="kicker">Cuidado</p>
+        <h2 id="confianca-titulo">O presente também está nos detalhes</h2>
+        <p class="lede">A embalagem e o acabamento fazem parte do presente. O combinado do pedido acontece antes da produção, com calma e sem cobrança nesta página.</p>
+        <div class="proof">
+          <figure>
+            <img src="assets/xicara.jpg" alt="Xícara Martin e Mia na caixa kraft, com papel seda e cartão de patinhas" width="1024" height="1024" loading="lazy" decoding="async" />
+            <figcaption>Caixa kraft, papel seda e cartão acompanham a peça como presente.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/embalagem-presente.jpg" alt="Cartão da Martin e Mia com a frase Que esse carinho encontre um lugar especial no seu dia" width="819" height="1024" loading="lazy" decoding="async" />
+            <figcaption>Cartão com patinhas para acompanhar o presente.</figcaption>
+          </figure>
+        </div>
+        <div class="assures">
+          <article class="assure">
+            <strong>Peças e embalagem reais</strong>
+            <p>Você vê a linha e o cuidado do embrulho antes de pedir.</p>
+          </article>
+          <article class="assure">
+            <strong>Combinado antes de produzir</strong>
+            <p>Valor, prazo e personalização são confirmados na conversa.</p>
+          </article>
+          <article class="assure">
+            <strong>O combinado fica na conversa</strong>
+            <p>O atendimento segue no WhatsApp, com calma e sem cobrança nesta página.</p>
+          </article>
+          <article class="assure">
+            <strong>Sem pressa para decidir</strong>
+            <p>Você escolhe a peça e só segue quando estiver tudo claro.</p>
+          </article>
+        </div>
+
+        <div class="origin" id="origem">
+          <figure class="origin__art">
+            <img src="assets/origem.png" alt="Ilustração do Martin e da Mia" width="882" height="882" loading="lazy" decoding="async" />
+          </figure>
+          <div>
+            <p class="kicker">Nossa origem</p>
+            <h3 id="origem-titulo">Tudo começou com o Martin e a Mia</h3>
+            <p>O Martin é um chihuahua de pelo longo mini. A Mia é uma shih tzu mini. Foi com eles que a rotina da casa virou gesto de afeto: o café da manhã, o passeio, a chegada.</p>
+            <p>A Martin &amp; Mia nasceu dessa leveza. Levamos esse cuidado para peças prontas e personalizadas, feitas sem pressa e sem frieza, com o capricho de quem escolhe um presente.</p>
+            <p class="origin__marks"><span>Sem pressa</span><span>Sem frieza</span><span>Feito com afeto</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projetos" aria-labelledby="projetos-titulo">
+      <div class="wrap">
+        <div class="aside-offer__panel">
+          <p class="kicker">Além da linha principal</p>
+          <h2 id="projetos-titulo">Também criamos soluções personalizadas</h2>
+          <p class="lede">Além dos presentes e das peças da Martin &amp; Mia, também desenvolvemos artes, logos, sites e controles de planilha sob demanda. Se você precisa de algo específico, fale com a gente para alinhar a melhor solução.</p>
+          <div class="actions">
+            <button class="btn" type="button" id="projeto-cta">Falar sobre um projeto</button>
+          </div>
+          <p class="hint" id="projeto-hint" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--linho" id="instagram" aria-labelledby="insta-titulo">
+      <div class="wrap">
+        <p class="kicker">Instagram</p>
+        <h2 id="insta-titulo">Em breve no Instagram</h2>
+        <p class="lede">Estamos preparando cada detalhe com calma. Se quiser ser avisada, deixe o seu e-mail.</p>
+        <form class="mail-form" id="mail-form" novalidate>
+          <div class="field">
+            <label for="mail">Seu e-mail</label>
+            <input id="mail" name="mail" type="email" autocomplete="email" inputmode="email" />
+          </div>
+          <button class="btn" type="submit">Quero ser avisada</button>
+          <p class="hint" id="mail-hint" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer__grid">
+      <div>
+        <p class="footer__brand">Martin &amp; Mia</p>
+        <p class="afeto">feito com afeto</p>
+        <p class="soon">Presentes prontos e personalizados.</p>
+        <p class="soon"><a href="https://wa.me/5521984026141">WhatsApp: (21) 98402-6141</a></p>
+        <p class="soon">E-mail: em breve</p>
+        <p class="soon">Instagram: em breve</p>
+      </div>
+      <div>
+        <nav aria-label="Rodapé">
+          <a href="#inicio">Início</a>
+          <a href="#linha">Peças</a>
+          <a href="#como-pedir">Como pedir</a>
+          <a href="#projetos">Projetos sob demanda</a>
+        </nav>
+        <p style="margin:1rem 0 0">Obrigada por fazer parte da nossa história.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // O WhatsApp já abre a conversa.
+    const WHATSAPP_NUMERO = "5521984026141";
+
+    function whatsappUrl(message) {
+      const numero = String(WHATSAPP_NUMERO || "").replace(/\D/g, "");
+      if (!numero) return "";
+      return "https://wa.me/" + numero + (message ? "?text=" + encodeURIComponent(message) : "");
+    }
+
+    function showMissingPhotos() {
+      document.querySelectorAll("[data-photo]").forEach((box) => {
+        const img = box.querySelector("img");
+        const ph = box.querySelector(".placeholder");
+        if (!img || !ph) return;
+        const fail = () => {
+          img.hidden = true;
+          ph.hidden = false;
+        };
+        const ok = () => {
+          if (img.naturalWidth > 0) {
+            img.hidden = false;
+            ph.hidden = true;
+          } else {
+            fail();
+          }
+        };
+        img.addEventListener("error", fail);
+        img.addEventListener("load", ok);
+        if (img.complete) ok();
+      });
+    }
+
+    document.querySelectorAll(".js-wa").forEach((link) => {
+      let message = link.dataset.message || "";
+      if (link.dataset.name) {
+        message = link.dataset.type === "personalizar"
+          ? "Olá, Martin & Mia. Quero personalizar: " + link.dataset.name + "."
+          : "Olá, Martin & Mia. Quero a versão pronta de " + link.dataset.name + ".";
+      }
+      const url = whatsappUrl(message);
+      if (!url) {
+        link.hidden = true;
+        return;
+      }
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener";
+    });
+
+    document.getElementById("projeto-cta").addEventListener("click", async () => {
+      const hint = document.getElementById("projeto-hint");
+      const message = "Olá, Martin & Mia. Quero alinhar um projeto sob demanda, como arte, logo, site ou controle de planilha.";
+      const numero = String(WHATSAPP_NUMERO || "").replace(/\D/g, "");
+      hint.textContent = "";
+      if (numero) {
+        window.open("https://wa.me/" + numero + "?text=" + encodeURIComponent(message), "_blank", "noopener");
+        hint.textContent = "Abrimos o WhatsApp para alinhar o projeto.";
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(message);
+        hint.textContent = "A mensagem foi copiada. Cole na conversa do WhatsApp para alinhar o projeto.";
+      } catch (err) {
+        hint.textContent = "Copie esta mensagem e envie pelo WhatsApp: " + message;
+      }
+    });
+
+    document.getElementById("mail-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const input = document.getElementById("mail");
+      const hint = document.getElementById("mail-hint");
+      const value = input.value.trim();
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      if (!ok) {
+        hint.textContent = "Confira o formato do e-mail.";
+        input.focus();
+        return;
+      }
+      hint.textContent = "Obrigada. Guardamos o seu interesse por aqui, com calma.";
+      input.value = "";
+    });
+
+    const menuBtn = document.getElementById("menu-btn");
+    const menu = document.getElementById("menu");
+
+    function setMenu(open) {
+      menu.classList.toggle("is-open", open);
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    menuBtn.addEventListener("click", () => {
+      setMenu(!menu.classList.contains("is-open"));
+    });
+
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMenu(false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.classList.contains("is-open")) {
+        setMenu(false);
+        menuBtn.focus();
+      }
+    });
+
+    const linhaSlides = [
+      { src: "assets/linha-caneca-piso.jpg", alt: "Caneca e piso cerâmico da linha Martin e Mia", caption: "Caneca e piso cerâmico" },
+      { src: "assets/blusa.jpg", alt: "Blusa personalizada Martin e Mia na sacola kraft", caption: "Blusas e tecidos" },
+      { src: "assets/caneca.jpg", alt: "Caneca personalizada Martin e Mia na caixa kraft", caption: "Canecas" },
+      { src: "assets/xicara.jpg", alt: "Xícara Martin e Mia na caixa kraft, com papel seda e cartão de patinhas", caption: "Xícaras" },
+      { src: "assets/garrafinha.jpg", alt: "Garrafinha personalizada Martin e Mia", caption: "Garrafinhas e copos" },
+      { src: "assets/piso.jpg", alt: "Piso cerâmico personalizado Martin e Mia", caption: "Pisos e cerâmica" },
+      { src: "assets/bag.jpg", alt: "Bag customizada Martin e Mia", caption: "Bags customizadas" },
+    ];
+    const linhaImg = document.getElementById("linha-galeria-img");
+    const linhaStatus = document.getElementById("linha-status");
+    const linhaCaption = document.getElementById("linha-caption");
+    let linhaIndex = 0;
+
+    function showLinhaSlide(nextIndex) {
+      linhaIndex = (nextIndex + linhaSlides.length) % linhaSlides.length;
+      const slide = linhaSlides[linhaIndex];
+      linhaImg.src = slide.src;
+      linhaImg.alt = slide.alt;
+      linhaStatus.textContent = (linhaIndex + 1) + " de " + linhaSlides.length;
+      linhaCaption.textContent = slide.caption;
+    }
+
+    document.getElementById("linha-prev").addEventListener("click", () => {
+      showLinhaSlide(linhaIndex - 1);
+    });
+    document.getElementById("linha-next").addEventListener("click", () => {
+      showLinhaSlide(linhaIndex + 1);
+    });
+
+    const linhaGaleria = document.getElementById("linha-galeria");
+    let linhaTouchX = null;
+    linhaGaleria.addEventListener("touchstart", (event) => {
+      linhaTouchX = event.changedTouches[0].clientX;
+    }, { passive: true });
+    linhaGaleria.addEventListener("touchend", (event) => {
+      if (linhaTouchX === null) return;
+      const delta = event.changedTouches[0].clientX - linhaTouchX;
+      linhaTouchX = null;
+      if (Math.abs(delta) < 40) return;
+      showLinhaSlide(linhaIndex + (delta < 0 ? 1 : -1));
+    }, { passive: true });
+
+    showMissingPhotos();
+  </script>
+</body>
+</html>

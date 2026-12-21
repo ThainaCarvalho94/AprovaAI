@@ -1,6 +1,2 @@
-Coloque aqui as fotos reais:
-logo-martin-mia.png
-caneca.png
-embalagem-presente.png
-embalagem-sacolas.png
-linha-caneca-piso.png
+Fotos da linha em assets.
+capa-embalagem.jpg e a capa do site.

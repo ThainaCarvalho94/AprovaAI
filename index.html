@@ -102,6 +102,30 @@
       gap: 0.55rem;
     }
 
+    .header-social {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.6rem;
+      height: 2.6rem;
+      border: 1px solid var(--espresso);
+      border-radius: 999px;
+      background: var(--creme);
+      color: var(--espresso);
+      text-decoration: none;
+      flex: 0 0 auto;
+    }
+
+    .header-social:hover {
+      background: var(--espresso);
+      color: var(--creme);
+    }
+
+    .header-social svg {
+      width: 1.15rem;
+      height: 1.15rem;
+    }
+
     .menu-btn {
       display: none;
       min-height: 2.6rem;
@@ -777,6 +801,13 @@
       </nav>
       <div class="site-header__actions">
         <a class="btn btn--sm header-cta js-wa" href="https://wa.me/5521984026141" data-message="Olá, Martin &amp; Mia. Quero alinhar um pedido.">Pedir pelo WhatsApp</a>
+        <a class="header-social" href="https://ig.me/m/martinmia.personalizados" target="_blank" rel="noopener noreferrer" aria-label="Conversar no Instagram com @martinmia.personalizados">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.2" cy="6.8" r="0.85" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </a>
         <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
       </div>
     </div>
@@ -796,7 +827,7 @@
           <p class="hero__note">O valor, o prazo e os detalhes são alinhados na conversa. Nada é cobrado nesta página.</p>
         </div>
         <figure class="hero__media">
-          <img src="assets/capa-embalagem.jpg" alt="Sacolas kraft, presente embalado e cartão da Martin e Mia, com o Instagram @martinmia.personalizados" width="564" height="564" loading="eager" fetchpriority="high" decoding="async" />
+          <img src="assets/capa-embalagem.png" alt="Sacolas kraft, presente embalado e cartão da Martin e Mia, com o Instagram @martinmia.personalizados" width="882" height="882" loading="eager" fetchpriority="high" decoding="async" />
         </figure>
       </div>
     </section>
